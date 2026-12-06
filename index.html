@@ -1,0 +1,1768 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Qazaqsha</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap">
+<style>
+/* Layout: one centered column, header with streak and XP, content by tab, bottom tab bar; lessons open as a full-screen sheet. */
+:root{
+  --bg:#f2f7f8; --surface:#ffffff; --surface2:#e8f1f3; --ink:#10242c; --muted:#58707b; --line:#d5e3e7;
+  --accent:#0b8ea8; --accent-ink:#ffffff; --accent-soft:#d9f0f5; --gold:#c98f00; --gold-soft:#fff1c9;
+  --good:#23894f; --good-soft:#dcf3e5; --bad:#c9382e; --bad-soft:#fbe2df;
+  --font:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --r:16px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c181e; --surface:#14262e; --surface2:#1b333d; --ink:#e7f1f4; --muted:#93aab4; --line:#27424d;
+  --accent:#3cc3db; --accent-ink:#06222a; --accent-soft:#143743; --gold:#f2c14e; --gold-soft:#3a2f10;
+  --good:#4cc47e; --good-soft:#143a26; --bad:#ff7a6e; --bad-soft:#40201d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c181e; --surface:#14262e; --surface2:#1b333d; --ink:#e7f1f4; --muted:#93aab4; --line:#27424d;
+  --accent:#3cc3db; --accent-ink:#06222a; --accent-soft:#143743; --gold:#f2c14e; --gold-soft:#3a2f10;
+  --good:#4cc47e; --good-soft:#143a26; --bad:#ff7a6e; --bad-soft:#40201d; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.45;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.app{max-width:720px;margin:0 auto;padding-block:0 96px;min-height:100vh}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:center;gap:12px;padding:12px 0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:-.01em;margin-right:auto}
+.brand svg{width:30px;height:30px;color:var(--accent)}
+.chip{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--surface);border:2px solid var(--line);font-weight:800;font-variant-numeric:tabular-nums}
+.chip svg{width:18px;height:18px}
+.chip.fire svg{color:#ef7b1a}.chip.fire.off svg{color:var(--muted)}
+.chip.xp svg{color:var(--gold)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:2px solid var(--line);
+  padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.tabs-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border:0;background:none;border-radius:12px;color:var(--muted);font-weight:800;font-size:12px}
+.tab svg{width:26px;height:26px}
+.tab[aria-selected="true"]{color:var(--accent);background:var(--accent-soft)}
+h2.sec{font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:var(--r);padding:16px}
+.goal{display:grid;gap:10px}
+.goal-row{display:flex;justify-content:space-between;font-weight:800}
+.bar{height:12px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.bar.gold>i{background:var(--gold)}
+.lvl{display:flex;align-items:baseline;gap:10px;margin:28px 0 10px}
+.lvl b{font-size:26px;font-weight:900;color:var(--accent)}
+.lvl span{color:var(--muted);font-weight:700}
+.lvl em{margin-left:auto;font-style:normal;font-size:13px;font-weight:800;color:var(--muted)}
+.unit{display:grid;gap:12px;margin-bottom:12px}
+.unit.locked{opacity:.55}
+.unit-h{display:flex;align-items:center;gap:12px}
+.unit-ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:var(--accent-soft);flex:none}
+.unit.done .unit-ic{background:var(--good-soft)}
+.unit-t{font-weight:900;font-size:18px;line-height:1.2}
+.unit-s{color:var(--muted);font-size:14px;font-weight:600}
+.lessons{display:flex;flex-wrap:wrap;gap:8px}
+.les{min-width:48px;height:48px;padding:0 14px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--surface);font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px}
+.les.cur{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.les.done{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.les[disabled]{cursor:not-allowed;color:var(--muted)}
+.les.gram{border-style:dashed;font-size:14px}
+.les svg{width:18px;height:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:14px;border:0;border-bottom:4px solid rgba(0,0,0,.22);background:var(--accent);color:var(--accent-ink);font-weight:900;letter-spacing:.03em;text-transform:uppercase;font-size:15px;width:100%}
+.btn:active{transform:translateY(2px);border-bottom-width:2px}
+.btn[disabled]{background:var(--surface2);color:var(--muted);border-bottom-color:var(--line);cursor:not-allowed}
+.btn.ghost{background:var(--surface);color:var(--accent);border:2px solid var(--line);border-bottom-width:4px}
+.btn.good{background:var(--good);color:#fff}.btn.bad{background:var(--bad);color:#fff}
+.plist{display:grid;gap:12px}
+.pcard{display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:var(--surface);border:2px solid var(--line);border-bottom-width:4px;border-radius:var(--r);padding:14px}
+.pcard[disabled]{opacity:.5;cursor:not-allowed}
+.pcard.main{border-color:var(--accent);background:var(--accent-soft)}
+.pc-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:var(--surface2);flex:none}
+.pc-t{font-weight:900;font-size:17px}.pc-s{color:var(--muted);font-size:14px;font-weight:600}
+.pc-n{margin-left:auto;font-weight:900;font-size:20px;color:var(--accent);font-variant-numeric:tabular-nums}
+.note{color:var(--muted);font-weight:600}
+details.gr{background:var(--surface);border:2px solid var(--line);border-radius:var(--r);margin-bottom:10px}
+details.gr summary{cursor:pointer;list-style:none;padding:14px 16px;display:flex;gap:10px;align-items:center;font-weight:800}
+details.gr summary::-webkit-details-marker{display:none}
+details.gr summary small{color:var(--muted);font-weight:700;margin-left:auto}
+.gbody{padding:0 16px 16px;display:grid;gap:10px}
+.gbody ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.gbody b,.gtxt b{color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stat{background:var(--surface);border:2px solid var(--line);border-radius:var(--r);padding:14px}
+.stat b{display:block;font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-weight:700;font-size:14px}
+.lvrow{display:grid;grid-template-columns:44px 1fr 64px;gap:10px;align-items:center;margin:8px 0;font-weight:800}
+.lvrow small{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:120px;margin-top:6px}
+.wk{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:12px;color:var(--muted);font-weight:800}
+.wk i{width:100%;max-width:34px;border-radius:8px 8px 4px 4px;background:var(--accent);min-height:4px}
+.wk i.zero{background:var(--surface2)}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.sw{width:52px;height:30px;border-radius:99px;border:2px solid var(--line);background:var(--surface2);position:relative;flex:none;padding:0}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:var(--muted);transition:transform .2s}
+.sw[aria-checked="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.sw[aria-checked="true"]::after{transform:translateX(22px);background:var(--accent)}
+.wordrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.wordrow:first-child{border-top:0}
+.wordrow .p{font-size:24px;width:34px;text-align:center}
+.wordrow .k{font-weight:800}.wordrow .e{color:var(--muted);font-size:14px}
+.dots{margin-left:auto;display:flex;gap:3px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--good)}
+.sync{font-size:13px;color:var(--muted);font-weight:700;margin-top:6px}
+/* lesson sheet */
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top,0px)}
+.sheet-in{width:100%;max-width:640px;margin:0 auto;flex:1;display:flex;flex-direction:column;min-height:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sh-top{display:flex;align-items:center;gap:14px;padding:14px 0}
+.x{width:40px;height:40px;border-radius:12px;border:0;background:none;color:var(--muted);display:grid;place-items:center;flex:none}
+.x svg{width:26px;height:26px}
+.sh-top .bar{flex:1}
+.sh-body{flex:1;overflow-y:auto;padding:8px 0 24px;display:flex;flex-direction:column;gap:18px}
+.sh-foot{padding:14px 0 calc(14px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--line);margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--surface)}
+.sh-foot.ok{background:var(--good-soft)}.sh-foot.no{background:var(--bad-soft)}
+.fb{display:grid;gap:2px;margin-bottom:12px}
+.fb b{font-size:20px;font-weight:900}.sh-foot.ok .fb b{color:var(--good)}.sh-foot.no .fb b{color:var(--bad)}
+.fb span{font-weight:700}
+.q{font-size:22px;font-weight:900;line-height:1.25}
+.q small{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:900}
+.big{font-size:96px;line-height:1.1;text-align:center;padding:18px 0;background:var(--surface);border:2px solid var(--line);border-radius:24px}
+.big.sm{font-size:64px;padding:12px 0}
+.kzline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kz{font-size:34px;font-weight:900;line-height:1.15;word-break:break-word}
+.kz.sm{font-size:26px}
+.spk{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--accent);display:grid;place-items:center;flex:none}
+.spk svg{width:22px;height:22px}
+.en{font-size:20px;font-weight:700;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:99px;background:var(--gold-soft);color:var(--gold)}
+.choices{display:grid;gap:10px}
+.ch{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--surface);font-weight:800;font-size:18px;width:100%}
+.ch .n{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;color:var(--muted);flex:none}
+.ch.sel{border-color:var(--accent);background:var(--accent-soft)}
+.ch.right{border-color:var(--good);background:var(--good-soft)}
+.ch.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.ch[disabled]{cursor:default}
+.slots{min-height:68px;display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;border-top:2px solid var(--line);border-bottom:2px solid var(--line);align-content:flex-start}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tile{padding:10px 14px;border-radius:12px;border:2px solid var(--line);border-bottom-width:4px;background:var(--surface);font-weight:800;font-size:18px}
+.tile.used{visibility:hidden}
+.tile[disabled]{cursor:default}
+.inp{width:100%;font:inherit;font-size:22px;font-weight:800;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.keys{display:flex;flex-wrap:wrap;gap:8px}
+.key{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);border-bottom-width:4px;background:var(--surface);font-weight:800;font-size:20px}
+.done-v{text-align:center;display:grid;gap:18px;padding-top:6vh}
+.done-v h1{font-size:34px;font-weight:900}
+.done-v .big{font-size:80px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sum .stat{text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:800;z-index:30}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:420px){.kz{font-size:28px}.big{font-size:80px}.brand{font-size:19px}.chip{padding:5px 9px}}
+</style>
+<div id="root"></div>
+<script>
+/* Curriculum data. Each line: kazakh|english|picture|type (w word, p phrase, s sentence) */
+const UNITS = [];
+function U(id, lv, title, icon, grammar, lines) {
+  UNITS.push({
+    id, lv, title, icon, grammar,
+    items: lines.map((l, i) => {
+      const p = l.split('|');
+      return { id: id + '.' + i, kz: p[0], en: p[1], pic: p[2] || '', t: p[3] || 'w', unit: id, lv };
+    })
+  });
+}
+const LEVELS = {
+  A1: 'Beginner', A2: 'Elementary', B1: 'Intermediate',
+  B2: 'Upper intermediate', C1: 'Advanced', C2: 'Proficient', C3: 'Mastery'
+};
+
+/* ---------------- A1 ---------------- */
+U('a1-hello', 'A1', 'Hello!', '👋', {
+  t: 'The Kazakh alphabet',
+  h: `<p>Kazakh is written in Cyrillic with nine extra letters: <b>ә ғ қ ң ө ұ ү һ і</b>. Each letter has one steady sound, so spelling is easy once you know them.</p>
+<p>Stress usually falls on the <b>last syllable</b>. Politeness has two levels: <b>сен</b> (friends, children) and <b>сіз</b> (strangers, elders).</p>`
+}, [
+  'Сәлем|Hi|👋|w',
+  'Сәлеметсіз бе|Hello (formal)|🤝|p',
+  'Қайырлы таң|Good morning|🌅|p',
+  'Қайырлы күн|Good afternoon|☀️|p',
+  'Қайырлы кеш|Good evening|🌇|p',
+  'Қайырлы түн|Good night|🌙|p',
+  'Рақмет|Thank you|🙏|w',
+  'Өтінемін|Please|🙂|w',
+  'Иә|Yes|✅|w',
+  'Жоқ|No|❌|w',
+  'Кешіріңіз|Excuse me / Sorry|😅|w',
+  'Сау болыңыз|Goodbye (formal)|👋|p'
+]);
+
+U('a1-me', 'A1', 'About me', '🙋', {
+  t: 'Pronouns and names',
+  h: `<p>Kazakh has no articles ("a", "the") and no "he/she" difference: <b>ол</b> means he, she or it.</p>
+<p>To say "my" add <b>менің</b> before the noun and an ending on the noun: <b>менің атым</b> = my name. "Your" is <b>сенің атың</b>.</p>`
+}, [
+  'Мен|I|🙋|w',
+  'Сен|You (informal)|👉|w',
+  'Сіз|You (formal)|🤵|w',
+  'Ол|He / she / it|🧍|w',
+  'Біз|We|👥|w',
+  'Олар|They|👨‍👩‍👧|w',
+  'Менің атым Айгүл|My name is Aigul|📛|s',
+  'Сенің атың кім?|What is your name?|❓|s',
+  'Қалайсыз?|How are you? (formal)|🙂|p',
+  'Жақсымын|I am fine|👍|p',
+  'Танысқаныма қуаныштымын|Nice to meet you|🤝|p'
+]);
+
+U('a1-who', 'A1', 'I am…', '🎓', {
+  t: 'Saying "I am" (personal endings)',
+  h: `<p>There is no verb "to be" in the present. Add an ending to the noun:</p>
+<ul><li>Мен студент<b>пін</b> – I am a student</li><li>Сен студент<b>сің</b> – you are a student</li><li>Ол студент – he/she is a student</li><li>Біз студент<b>піз</b> – we are students</li></ul>
+<p>The ending changes to match the last sound: оқушы<b>мын</b>, оқушы<b>сың</b>, оқушы<b>мыз</b>.</p>`
+}, [
+  'студент|student|🎓|w',
+  'мұғалім|teacher|🧑‍🏫|w',
+  'дәрігер|doctor|🧑‍⚕️|w',
+  'оқушы|pupil|🎒|w',
+  'инженер|engineer|👷|w',
+  'Мен студентпін|I am a student|🎓|s',
+  'Сен мұғалімсің|You are a teacher|🧑‍🏫|s',
+  'Ол дәрігер|He/she is a doctor|🧑‍⚕️|s',
+  'Біз оқушымыз|We are pupils|🎒|s'
+]);
+
+U('a1-family', 'A1', 'Family', '👪', null, [
+  'ана|mother|👩|w',
+  'әке|father|👨|w',
+  'аға|older brother|👦|w',
+  'іні|younger brother|🧒|w',
+  'апа|older sister|👧|w',
+  'сіңлі|younger sister|👶|w',
+  'ата|grandfather|👴|w',
+  'әже|grandmother|👵|w',
+  'бала|child|🧒|w',
+  'отбасы|family|👪|w',
+  'Бұл менің анам|This is my mother|👩|s',
+  'Менің отбасым үлкен|My family is big|👪|s'
+]);
+
+U('a1-numbers', 'A1', 'Numbers 1–10', '🔢', null, [
+  'бір|one|1️⃣|w',
+  'екі|two|2️⃣|w',
+  'үш|three|3️⃣|w',
+  'төрт|four|4️⃣|w',
+  'бес|five|5️⃣|w',
+  'алты|six|6️⃣|w',
+  'жеті|seven|7️⃣|w',
+  'сегіз|eight|8️⃣|w',
+  'тоғыз|nine|9️⃣|w',
+  'он|ten|🔟|w',
+  'Бір, екі, үш|One, two, three|🔢|p'
+]);
+
+U('a1-food', 'A1', 'Food and drink', '🍞', null, [
+  'нан|bread|🍞|w',
+  'су|water|💧|w',
+  'шай|tea|🍵|w',
+  'сүт|milk|🥛|w',
+  'ет|meat|🥩|w',
+  'алма|apple|🍎|w',
+  'тұз|salt|🧂|w',
+  'жұмыртқа|egg|🥚|w',
+  'сорпа|soup|🍲|w',
+  'кофе|coffee|☕|w',
+  'Су, өтінемін|Water, please|💧|p',
+  'Мен шай қалаймын|I would like tea|🍵|s'
+]);
+
+U('a1-animals', 'A1', 'Animals', '🐴', null, [
+  'мысық|cat|🐱|w',
+  'ит|dog|🐶|w',
+  'жылқы|horse|🐴|w',
+  'қой|sheep|🐑|w',
+  'сиыр|cow|🐄|w',
+  'түйе|camel|🐪|w',
+  'құс|bird|🐦|w',
+  'балық|fish|🐟|w',
+  'аю|bear|🐻|w',
+  'қасқыр|wolf|🐺|w',
+  'Бұл мысық|This is a cat|🐱|s',
+  'Бұл ит|This is a dog|🐶|s'
+]);
+
+U('a1-colors', 'A1', 'Colors', '🎨', null, [
+  'қызыл|red|🔴|w',
+  'көк|blue|🔵|w',
+  'жасыл|green|🟢|w',
+  'сары|yellow|🟡|w',
+  'ақ|white|⚪|w',
+  'қара|black|⚫|w',
+  'аспан|sky|☁️|w',
+  'қар|snow|❄️|w',
+  'Алма қызыл|The apple is red|🍎|s',
+  'Аспан көк|The sky is blue|☁️|s',
+  'Қар ақ|Snow is white|❄️|s'
+]);
+
+U('a1-plural', 'A1', 'More than one', '📚', {
+  t: 'Plural endings and vowel harmony',
+  h: `<p>The plural ending is <b>-лар / -лер / -дар / -дер / -тар / -тер</b>. It follows two rules.</p>
+<ul><li><b>Vowel harmony</b>: back vowels (а, о, ұ, ы) take -лар; front vowels (ә, е, і, ө, ү) take -лер.</li>
+<li><b>Consonant match</b>: after л, м, н, ң, р, у, й, з → -д-; after voiceless sounds (к, қ, п, с, т…) → -т-; elsewhere → -л-.</li></ul>
+<p>кітап → кітап<b>тар</b>, бала → бала<b>лар</b>, үй → үй<b>лер</b>, дос → дос<b>тар</b>.</p>`
+}, [
+  'кітап|book|📖|w',
+  'кітаптар|books|📚|w',
+  'бала|child|🧒|w',
+  'балалар|children|🧒|w',
+  'дос|friend|🤝|w',
+  'достар|friends|👥|w',
+  'үй|house|🏠|w',
+  'үйлер|houses|🏘️|w',
+  'иттер|dogs|🐕|w',
+  'мысықтар|cats|🐈|w',
+  'Бұл кітаптар|These are books|📚|s'
+]);
+/* ---------------- A2 ---------------- */
+U('a2-places', 'A2', 'Places', '🏫', {
+  t: 'Being "at" a place (locative -да / -де / -та / -те)',
+  h: `<p>Add <b>-да / -де</b> for "at / in". After voiceless sounds use <b>-та / -те</b>. Pick a/e by vowel harmony.</p>
+<ul><li>үй → үй<b>де</b> (at home)</li><li>мектеп → мектеп<b>те</b> (at school)</li><li>қала → қала<b>да</b> (in the city)</li><li>дүкен → дүкен<b>де</b> (at the shop)</li></ul>
+<p>Combine with the "I am" endings: Мен үйде<b>мін</b> – I am at home.</p>`
+}, [
+  'үй|house, home|🏠|w',
+  'мектеп|school|🏫|w',
+  'қала|city|🏙️|w',
+  'көше|street|🛣️|w',
+  'дүкен|shop|🏪|w',
+  'базар|market|🛒|w',
+  'саябақ|park|🌳|w',
+  'аурухана|hospital|🏥|w',
+  'кітапхана|library|📚|w',
+  'мейрамхана|restaurant|🍽️|w',
+  'Мен үйдемін|I am at home|🏠|s',
+  'Ол мектепте|He/she is at school|🏫|s',
+  'Біз дүкендеміз|We are at the shop|🏪|s',
+  'Анам базарда|My mother is at the market|🛒|s'
+]);
+
+U('a2-verbs', 'A2', 'Everyday actions', '🚶', {
+  t: 'Present tense',
+  h: `<p>Take the verb stem, add a vowel link (<b>а / е</b>, or <b>й</b> after a vowel), then the personal ending.</p>
+<ul><li>бар<b>а</b>мын – I go</li><li>кел<b>е</b>мін – I come</li><li>же<b>й</b>мін – I eat</li><li>оқ<b>и</b>мын – I read</li></ul>
+<p>Endings: -мын/-мін (I), -сың/-сің (you), -ды/-ді (he/she), -мыз/-міз (we), -ды/-ді (they).</p>
+<p>The dictionary form ends in <b>-у</b>: жеу = to eat. Remove it to find the stem.</p>`
+}, [
+  'жеу|to eat|🍽️|w',
+  'ішу|to drink|🥤|w',
+  'оқу|to read, to study|📖|w',
+  'жазу|to write|✍️|w',
+  'бару|to go|🚶|w',
+  'келу|to come|🏃|w',
+  'көру|to see|👀|w',
+  'сөйлеу|to speak|🗣️|w',
+  'ұйықтау|to sleep|😴|w',
+  'Мен нан жеймін|I eat bread|🍞|s',
+  'Мен шай ішемін|I drink tea|🍵|s',
+  'Ол кітап оқиды|He/she reads a book|📖|s',
+  'Біз қазақша сөйлейміз|We speak Kazakh|🗣️|s',
+  'Сен не жазасың?|What are you writing?|✍️|s'
+]);
+
+U('a2-dative', 'A2', 'Going places', '🧭', {
+  t: 'Direction "to" (dative -ға / -ге / -қа / -ке)',
+  h: `<p>Add <b>-ға / -ге</b> for "to". After voiceless sounds use <b>-қа / -ке</b>.</p>
+<ul><li>қала → қала<b>ға</b> (to the city)</li><li>үй → үй<b>ге</b> (home, to the house)</li><li>мектеп → мектеп<b>ке</b> (to school)</li><li>дүкен → дүкен<b>ге</b></li></ul>`
+}, [
+  'қайда|where|📍|w',
+  'қашан|when|🕒|w',
+  'не|what|❓|w',
+  'кім|who|🙋|w',
+  'неге|why|🤔|w',
+  'қалай|how|🛠️|w',
+  'Мен мектепке барамын|I go to school|🏫|s',
+  'Біз қалаға барамыз|We go to the city|🏙️|s',
+  'Ол үйге келеді|He/she comes home|🏠|s',
+  'Сен қайда барасың?|Where are you going?|📍|s',
+  'Мен дүкенге барамын|I am going to the shop|🏪|s'
+]);
+
+U('a2-questions', 'A2', 'Yes/no questions', '❓', {
+  t: 'The question particle (ма / ме / ба / бе / па / пе)',
+  h: `<p>For yes/no questions put a particle at the <b>end</b>. It follows the last sound of the word before it.</p>
+<ul><li>after vowels and р, й, у: <b>ма / ме</b> – Ол үйде <b>ме</b>?</li>
+<li>after л, м, н, ң, ж, з: <b>ба / бе</b> – Бұл нан <b>ба</b>? Сен студентсің <b>бе</b>?</li>
+<li>after voiceless consonants: <b>па / пе</b> – Бұл кітап <b>па</b>?</li></ul>
+<p>Choose а/е by vowel harmony, just like the plural ending.</p>`
+}, [
+  'Бұл кітап па?|Is this a book?|📖|s',
+  'Бұл нан ба?|Is this bread?|🍞|s',
+  'Сен студентсің бе?|Are you a student?|🎓|s',
+  'Сіз қазақша сөйлейсіз бе?|Do you speak Kazakh?|🗣️|s',
+  'Ол үйде ме?|Is he/she at home?|🏠|s',
+  'бұл|this|👇|w',
+  'анау|that (over there)|👉|w',
+  'мұнда|here|📍|w',
+  'онда|there|📌|w'
+]);
+
+U('a2-time', 'A2', 'Days and time', '📅', null, [
+  'бүгін|today|📅|w',
+  'ертең|tomorrow|➡️|w',
+  'кеше|yesterday|⬅️|w',
+  'апта|week|🗓️|w',
+  'ай|month|🌙|w',
+  'жыл|year|🎆|w',
+  'сағат|hour, clock|⏰|w',
+  'дүйсенбі|Monday|📅|w',
+  'сейсенбі|Tuesday|📅|w',
+  'сәрсенбі|Wednesday|📅|w',
+  'бейсенбі|Thursday|📅|w',
+  'жұма|Friday|📅|w',
+  'сенбі|Saturday|📅|w',
+  'жексенбі|Sunday|📅|w',
+  'Бүгін дүйсенбі|Today is Monday|📅|s',
+  'Ертең сенбі|Tomorrow is Saturday|📅|s',
+  'Сағат неше?|What time is it?|⏰|s'
+]);
+
+U('a2-adjectives', 'A2', 'Describing things', '🐘', null, [
+  'үлкен|big|🐘|w',
+  'кіші|small|🐭|w',
+  'жақсы|good|👍|w',
+  'жаман|bad|👎|w',
+  'жаңа|new|🆕|w',
+  'ескі|old|🕰️|w',
+  'әдемі|beautiful|🌸|w',
+  'ыстық|hot|🔥|w',
+  'суық|cold|🧊|w',
+  'тәтті|sweet|🍬|w',
+  'Бұл үй үлкен|This house is big|🏠|s',
+  'Шай ыстық|The tea is hot|🍵|s',
+  'Қала әдемі|The city is beautiful|🏙️|s',
+  'Бұл кітап жаңа|This book is new|📖|s'
+]);
+
+U('a2-body', 'A2', 'The body', '🖐️', null, [
+  'бас|head|👤|w',
+  'қол|hand, arm|🖐️|w',
+  'аяқ|foot, leg|🦶|w',
+  'көз|eye|👁️|w',
+  'құлақ|ear|👂|w',
+  'ауыз|mouth|👄|w',
+  'мұрын|nose|👃|w',
+  'тіс|tooth|🦷|w',
+  'жүрек|heart|❤️|w',
+  'Менің басым ауырады|My head hurts|🤕|s'
+]);
+
+U('a2-home', 'A2', 'At home', '🛏️', {
+  t: 'There is / there is not (бар / жоқ)',
+  h: `<p><b>бар</b> = there is, someone has. <b>жоқ</b> = there is not.</p>
+<ul><li>Үстелде кітап <b>бар</b> – There is a book on the table.</li><li>Мен<b>де</b> екі мысық <b>бар</b> – I have two cats (literally: "at me, two cats exist").</li><li>Үйде су <b>жоқ</b> – There is no water at home.</li></ul>
+<p>To say "I have", put the pronoun in the locative: <b>менде</b> (I have), <b>сенде</b> (you have), <b>онда</b> (he/she has), <b>бізде</b> (we have).</p>`
+}, [
+  'үстел|table|🪑|w',
+  'орындық|chair|🪑|w',
+  'төсек|bed|🛏️|w',
+  'терезе|window|🪟|w',
+  'есік|door|🚪|w',
+  'бөлме|room|🛋️|w',
+  'ас үй|kitchen|🍳|w',
+  'Үстелде кітап бар|There is a book on the table|📖|s',
+  'Менде екі мысық бар|I have two cats|🐱|s',
+  'Бөлмеде терезе бар|There is a window in the room|🪟|s',
+  'Үйде су жоқ|There is no water at home|🚰|s'
+]);
+/* ---------------- B1 ---------------- */
+U('b1-past', 'B1', 'What happened', '⏪', {
+  t: 'Past tense (-ды / -ді / -ты / -ті)',
+  h: `<p>Stem + <b>-ды / -ді</b> (after voiceless sounds <b>-ты / -ті</b>) + personal ending.</p>
+<ul><li>бар<b>дым</b> – I went</li><li>кел<b>дің</b> – you came</li><li>оқы<b>ды</b> – he/she read</li><li>іш<b>тік</b> – we drank</li></ul>
+<p>Endings in the past: -м (I), -ң (you), none (he/she), -қ/-к (we).</p>`
+}, [
+  'хат|letter|💌|w',
+  'сыйлық|gift|🎁|w',
+  'мереке|holiday|🎉|w',
+  'қонақ|guest|🧳|w',
+  'Мен кеше мектепке бардым|Yesterday I went to school|🏫|s',
+  'Ол кітап оқыды|He/she read a book|📖|s',
+  'Біз шай іштік|We drank tea|🍵|s',
+  'Сен не жедің?|What did you eat?|🍽️|s',
+  'Олар қалаға келді|They came to the city|🏙️|s',
+  'Мен хат жаздым|I wrote a letter|💌|s'
+]);
+
+U('b1-want', 'B1', 'I want to…', '💭', {
+  t: 'Wanting to do something (-ғым келеді)',
+  h: `<p>Stem + <b>-ғы / -гі</b> + possessive ending + <b>келеді</b>. Literally "my wish comes".</p>
+<ul><li>бар<b>ғым келеді</b> – I want to go</li><li>іш<b>кім келеді</b> – I want to drink</li><li>үйрен<b>гің келеді</b> – you want to learn</li><li>ойна<b>ғысы келеді</b> – he/she wants to play</li></ul>`
+}, [
+  'ойнау|to play|⚽|w',
+  'үйрену|to learn|🎓|w',
+  'демалу|to rest|🏖️|w',
+  'сатып алу|to buy|🛍️|w',
+  'Мен шай ішкім келеді|I want to drink tea|🍵|s',
+  'Мен үйге барғым келеді|I want to go home|🏠|s',
+  'Мен ұйықтағым келеді|I want to sleep|😴|s',
+  'Ол ойнағысы келеді|He/she wants to play|⚽|s',
+  'Мен қазақша үйренгім келеді|I want to learn Kazakh|🎓|s'
+]);
+
+U('b1-can', 'B1', 'I can, I cannot', '💪', {
+  t: 'Ability (-а аламын)',
+  h: `<p>Verb stem + <b>-а / -е / -й</b> + <b>ала</b> + personal ending. For "cannot" use <b>алмау</b>.</p>
+<ul><li>сөйле<b>й аламын</b> – I can speak</li><li>жүз<b>е аламын</b> – I can swim</li><li>айт<b>а алмаймын</b> – I cannot say</li></ul>`
+}, [
+  'көмектесу|to help|🤝|w',
+  'жүзу|to swim|🏊|w',
+  'жүгіру|to run|🏃|w',
+  'ән|song|🎵|w',
+  'Мен қазақша сөйлей аламын|I can speak Kazakh|🗣️|s',
+  'Мен жүзе аламын|I can swim|🏊|s',
+  'Сен көмектесе аласың ба?|Can you help?|🤝|s',
+  'Мен ән айта алмаймын|I cannot sing|🎤|s'
+]);
+
+U('b1-possession', 'B1', 'Mine and yours', '📱', {
+  t: 'Possessive endings',
+  h: `<p>Put the owner in <b>менің / сенің / оның / біздің</b>, and add an ending to the thing owned.</p>
+<ul><li>менің кітап<b>ым</b> – my book</li><li>сенің кітап<b>ың</b> – your book</li><li>оның кітап<b>ы</b> – his/her book</li><li>біздің үй<b>іміз</b> – our house</li><li>сіздің есім<b>іңіз</b> – your (formal) name</li></ul>`
+}, [
+  'есім|name|📛|w',
+  'жұмыс|work, job|💼|w',
+  'телефон|phone|📱|w',
+  'көлік|car|🚗|w',
+  'Менің телефоным жаңа|My phone is new|📱|s',
+  'Біздің үйіміз үлкен|Our house is big|🏠|s',
+  'Сіздің есіміңіз кім?|What is your name? (formal)|📛|s',
+  'Менің жұмысым қызықты|My job is interesting|💼|s'
+]);
+
+U('b1-objects', 'B1', 'Doing things to things', '🔑', {
+  t: 'Direct object (accusative -ды / -ді / -ны / -ні / -ты / -ті)',
+  h: `<p>A definite object takes an ending: кітап<b>ты</b> (the book), су<b>ды</b> (the water), нан<b>ды</b> (the bread). Indefinite objects stay bare: "Мен нан жеймін" (I eat bread), but "Мен нанды жедім" (I ate the bread).</p>`
+}, [
+  'сүю|to love|❤️|w',
+  'беру|to give|🎁|w',
+  'ашу|to open|🔓|w',
+  'жабу|to close|🔒|w',
+  'Мен кітапты оқимын|I am reading the book|📖|s',
+  'Ол нанды жейді|He/she eats the bread|🍞|s',
+  'Біз суды ішеміз|We drink the water|💧|s',
+  'Сен кімді көрдің?|Whom did you see?|👀|s',
+  'Мен анамды сүйемін|I love my mother|❤️|s',
+  'Есікті аш|Open the door|🚪|s'
+]);
+
+U('b1-from', 'B1', 'Where from', '🇰🇿', {
+  t: 'Origin "from" (ablative -дан / -ден / -тан / -тен / -нан / -нен)',
+  h: `<p>Add <b>-дан / -ден</b> (voiceless: <b>-тан / -тен</b>; after м, н, ң, and with possessive endings: <b>-нан / -нен</b>).</p>
+<ul><li>Алматы<b>дан</b> – from Almaty</li><li>үй<b>ден</b> – from home</li><li>Қазақстан<b>нан</b> – from Kazakhstan</li></ul>`
+}, [
+  'Қазақстан|Kazakhstan|🇰🇿|w',
+  'ел|country|🏞️|w',
+  'тіл|language|🗣️|w',
+  'шетел|abroad|🌍|w',
+  'Мен Алматыдан келемін|I come from Almaty|🏙️|s',
+  'Ол үйден шықты|He/she went out of the house|🚪|s',
+  'Сіз қайдансыз?|Where are you from?|🌍|s',
+  'Мен Қазақстаннанмын|I am from Kazakhstan|🇰🇿|s'
+]);
+
+U('b1-negation', 'B1', 'Saying no', '🚫', {
+  t: 'Negation (-ма / -ме / -ба / -бе / -па / -пе)',
+  h: `<p>Put <b>-ма / -ме</b> after the stem, before the tense ending. Pick the consonant like the question particle.</p>
+<ul><li>бар<b>маймын</b> – I do not go</li><li>же<b>мейміз</b> – we do not eat</li><li>іш<b>пеймін</b> – I do not drink</li><li>түсін<b>бедім</b> – I did not understand</li></ul>`
+}, [
+  'білу|to know|🧠|w',
+  'түсіну|to understand|💡|w',
+  'ұмыту|to forget|🤷|w',
+  'Мен бармаймын|I will not go|🚫|s',
+  'Мен жемеймін|I do not eat|🚫|s',
+  'Ол оқымайды|He/she does not read|📵|s',
+  'Біз ішпейміз|We do not drink|🚫|s',
+  'Мен білмеймін|I do not know|🤷|s',
+  'Түсінбедім|I did not understand|🤔|s'
+]);
+
+U('b1-seasons', 'B1', 'Weather and seasons', '🌦️', null, [
+  'көктем|spring|🌱|w',
+  'жаз|summer|☀️|w',
+  'күз|autumn|🍂|w',
+  'қыс|winter|⛄|w',
+  'жаңбыр|rain|🌧️|w',
+  'жел|wind|💨|w',
+  'бұлт|cloud|☁️|w',
+  'күн|sun, day|🌞|w',
+  'ауа райы|weather|🌦️|w',
+  'Бүгін ауа райы жақсы|The weather is good today|🌤️|s',
+  'Қыста қар жауады|It snows in winter|❄️|s',
+  'Жазда ыстық|It is hot in summer|☀️|s'
+]);
+
+U('b1-months', 'B1', 'The months', '🗓️', null, [
+  'қаңтар|January|❄️|w',
+  'ақпан|February|🌨️|w',
+  'наурыз|March|🌷|w',
+  'сәуір|April|🌧️|w',
+  'мамыр|May|🌸|w',
+  'маусым|June|☀️|w',
+  'шілде|July|🏖️|w',
+  'тамыз|August|🍉|w',
+  'қыркүйек|September|📚|w',
+  'қазан|October|🍂|w',
+  'қараша|November|🌫️|w',
+  'желтоқсан|December|🎄|w'
+]);
+
+U('b1-travel', 'B1', 'Travel', '🚆', {
+  t: '"By" and "with" (-мен / -бен / -пен)',
+  h: `<p>One ending means both "with" and "by (transport)": <b>-мен</b> after vowels and р, й, у; <b>-бен</b> after л, м, н, ң, ж, з; <b>-пен</b> after voiceless consonants.</p>
+<ul><li>пойыз<b>бен</b> – by train</li><li>ұшақ<b>пен</b> – by plane</li><li>достарым<b>мен</b> – with my friends</li></ul>`
+}, [
+  'пойыз|train|🚆|w',
+  'ұшақ|plane|✈️|w',
+  'автобус|bus|🚌|w',
+  'вокзал|train station|🚉|w',
+  'әуежай|airport|🛫|w',
+  'билет|ticket|🎫|w',
+  'қонақ үй|hotel|🏨|w',
+  'Мен пойызбен барамын|I go by train|🚆|s',
+  'Мен ұшақпен ұшамын|I fly by plane|✈️|s',
+  'Вокзал қайда?|Where is the station?|🚉|s',
+  'Билет қайда?|Where is the ticket?|🎫|s'
+]);
+/* ---------------- B2 ---------------- */
+U('b2-if', 'B2', 'If… then', '🔀', {
+  t: 'Conditions (-са / -се)',
+  h: `<p>Stem + <b>-са / -се</b> + personal ending gives "if". <b>Егер</b> ("if") is optional but common.</p>
+<ul><li>жау<b>са</b> – if it rains</li><li>бар<b>саң</b> – if you go</li><li>бол<b>са</b> – if there is / if it is</li></ul>`
+}, [
+  'егер|if|🔀|w',
+  'уақыт|time|⏳|w',
+  'ақша|money|💰|w',
+  'Егер жаңбыр жауса, мен үйде қаламын|If it rains, I will stay home|🌧️|s',
+  'Егер уақытың болса, маған кел|If you have time, come to me|⏳|s',
+  'Егер сен барсаң, мен де барамын|If you go, I will go too|🚶|s',
+  'Егер ақшам болса, көлік сатып аламын|If I have money, I will buy a car|🚗|s'
+]);
+
+U('b2-because', 'B2', 'Because and but', '🔗', null, [
+  'өйткені|because|🔗|w',
+  'сондықтан|therefore|➡️|w',
+  'бірақ|but|↔️|w',
+  'және|and|➕|w',
+  'немесе|or|🔀|w',
+  'ауыру|to be ill|🤒|w',
+  'Мен бармадым, өйткені ауырдым|I did not go because I was ill|🤒|s',
+  'Ол шаршады, сондықтан үйге кетті|He/she got tired, so went home|😩|s',
+  'Шай немесе кофе?|Tea or coffee?|☕|s',
+  'Мен барамын, бірақ ол бармайды|I will go, but he/she will not|🚶|s'
+]);
+
+U('b2-feelings', 'B2', 'Feelings', '😊', null, [
+  'Мен қуаныштымын|I am happy|😊|s',
+  'Мен шаршадым|I am tired|😩|s',
+  'Мен аштымын|I am hungry|🍽️|s',
+  'Мен шөлдедім|I am thirsty|💧|s',
+  'Менің ұйқым келеді|I feel sleepy|🥱|s',
+  'Мен қорқамын|I am afraid|😨|s',
+  'Көңіл-күйім жақсы|My mood is good|🙂|s'
+]);
+
+U('b2-polite', 'B2', 'Asking politely', '🙏', {
+  t: 'Commands and polite requests',
+  h: `<p>Informal command: the bare stem – <b>кел</b> (come), <b>қара</b> (look).</p>
+<p>Formal command: stem + <b>-ңыз / -ңіз</b> (after consonants <b>-ыңыз / -іңіз</b>): <b>кіріңіз</b> (come in), <b>отырыңыз</b> (please sit), <b>айтыңыз</b> (please say).</p>
+<p>Add <b>-шы</b> to soften: <b>қайталаңызшы</b> = could you repeat, please?</p>`
+}, [
+  'баяу|slowly|🐢|w',
+  'Кіріңіз|Come in|🚪|p',
+  'Отырыңыз|Please sit|🪑|p',
+  'Айтыңыз|Please say it|🗣️|p',
+  'Көмектесіңіз|Please help|🤝|p',
+  'Кел|Come (informal)|👋|p',
+  'Қара|Look|👀|p',
+  'Тыңда|Listen|👂|p',
+  'Баяу сөйлеңіз|Please speak slowly|🐢|s',
+  'Қайталаңызшы|Could you repeat, please?|🔁|s'
+]);
+
+U('b2-culture', 'B2', 'Culture and tradition', '🛖', null, [
+  'киіз үй|yurt|🛖|w',
+  'домбыра|dombra (two-string lute)|🪕|w',
+  'қымыз|fermented mare milk|🥛|w',
+  'бесбармақ|beshbarmak (national dish)|🍖|w',
+  'бауырсақ|fried dough balls|🍩|w',
+  'наурыз|Nauryz (spring new year)|🌷|w',
+  'шаңырақ|top ring of a yurt|⭕|w',
+  'той|celebration|🎊|w',
+  'Наурыз — көктем мерекесі|Nauryz is the holiday of spring|🌷|s',
+  'Бесбармақ — ұлттық тағам|Beshbarmak is a national dish|🍖|s',
+  'Мен домбыра тыңдағым келеді|I want to listen to the dombra|🪕|s'
+]);
+
+U('b2-compare', 'B2', 'Comparing', '⚖️', {
+  t: 'Comparisons',
+  h: `<p>To say "than", put the thing compared in the <b>ablative</b> (-дан/-ден) before the adjective: <b>анау үйден үлкен</b> = bigger than that house.</p>
+<p>The ending <b>-рақ / -рек</b> means "more": жақсы<b>рақ</b> = better, әдемі<b>рек</b> = prettier. <b>Ең</b> makes a superlative: <b>ең үлкен</b> = the biggest.</p>`
+}, [
+  'ең|most|🏆|w',
+  'өте|very|⭐|w',
+  'тым|too|🔺|w',
+  'қызық|interesting|🤩|w',
+  'Бұл үй анау үйден үлкен|This house is bigger than that one|🏠|s',
+  'Бұл кітап өте қызық|This book is very interesting|📖|s',
+  'Бұл ең жақсы кітап|This is the best book|🏆|s',
+  'Бұл шай тым ыстық|This tea is too hot|🍵|s'
+]);
+
+U('b2-participles', 'B2', 'The book I read', '📘', {
+  t: 'Participles (-ған / -ген / -қан / -кен)',
+  h: `<p>Stem + <b>-ған / -ген</b> turns a verb into a describing word that goes <b>before</b> the noun.</p>
+<ul><li>мен оқы<b>ған</b> кітап – the book that I read</li><li>ол жаз<b>ған</b> хат – the letter he/she wrote</li><li>сен айт<b>қан</b> сөз – the word you said</li></ul>
+<p>Use <b>-қан / -кен</b> after voiceless consonants.</p>`
+}, [
+  'фильм|film|🎬|w',
+  'сөз|word|💬|w',
+  'өмір|life|🌱|w',
+  'ой|thought|💭|w',
+  'Мен оқыған кітап қызық|The book I read is interesting|📘|s',
+  'Ол жазған хат|The letter he/she wrote|💌|s',
+  'Біз көрген фильм|The film we saw|🎬|s',
+  'Сен айтқан сөз|The word you said|💬|s'
+]);
+
+/* ---------------- C1 ---------------- */
+U('c1-linking', 'C1', 'Linking actions', '🔗', {
+  t: 'Converbs (-ып / -іп) and ongoing actions',
+  h: `<p>Stem + <b>-ып / -іп</b> links two actions in a row: <b>барып, шай іштім</b> = I went and drank tea.</p>
+<p>The same form plus an auxiliary describes what is going on: <b>отыр</b> (sit), <b>тұр</b> (stand), <b>жатыр</b> (lie), <b>жүр</b> (move about).</p>
+<ul><li>оқы<b>п отырмын</b> – I am reading</li><li>ұйықта<b>п жатыр</b> – he/she is sleeping</li><li>ойна<b>п жүр</b> – is playing around</li></ul>`
+}, [
+  'жуу|to wash|🧼|w',
+  'тамақ|food, a meal|🍲|w',
+  'Мен үйге барып, шай іштім|I went home and drank tea|🏠|s',
+  'Қолымды жуып, тамақ жедім|I washed my hands and ate|🧼|s',
+  'Мен кітап оқып отырмын|I am reading a book|📖|s',
+  'Ол ұйықтап жатыр|He/she is sleeping|😴|s',
+  'Балалар ойнап жүр|The children are playing|⚽|s'
+]);
+
+U('c1-time', 'C1', 'When and until', '⏳', {
+  t: 'Time clauses',
+  h: `<p><b>-ғанда / -генде</b> = when: <b>барғанда</b> (when I went).</p>
+<p><b>-ғанша / -генше</b> = until: <b>біткенше</b> (until it ends).</p>
+<p><b>-ғаннан кейін</b> = after: <b>жегеннен кейін</b> (after eating).</p>`
+}, [
+  'күту|to wait|⏳|w',
+  'бастау|to begin|🚦|w',
+  'сабақ|lesson|📚|w',
+  'серуендеу|to take a walk|🚶|w',
+  'Мен үйге барғанда, ол ұйықтап жатты|When I went home, he/she was sleeping|🏠|s',
+  'Сабақ біткенше күтемін|I will wait until the lesson ends|⏳|s',
+  'Ол келгенде, мен кеттім|When he/she came, I left|🚪|s',
+  'Тамақ жегеннен кейін серуендеймін|After eating, I take a walk|🚶|s'
+]);
+
+U('c1-proverbs', 'C1', 'Proverbs', '📜', null, [
+  'Жеті рет өлшеп, бір рет кес|Measure seven times, cut once|📏|s',
+  'Бірлік бар жерде тірлік бар|Where there is unity, there is life|🤝|s',
+  'Еңбек түбі — береке|Hard work brings abundance|🌾|s',
+  'Жақсы сөз — жарым ырыс|A kind word is half of fortune|💬|s',
+  'Білекті бірді жығады, білімді мыңды жығады|The strong beats one, the learned beats a thousand|📜|s',
+  'Ұяда не көрсең, ұшқанда соны ілерсің|What you see in the nest, you carry when you fly|🐦|s',
+  'Оқу — білім бұлағы, білім — өмір шырағы|Study is the spring of knowledge, knowledge the lamp of life|🕯️|s'
+]);
+
+U('c1-causative', 'C1', 'Teaching and dressing', '🧑‍🏫', {
+  t: 'Causative and reflexive verbs',
+  h: `<p><b>-т- / -ту</b> makes someone else do it: оқу (read) → <b>оқыту</b> (teach), үйрену (learn) → <b>үйрету</b> (teach).</p>
+<p><b>-н- / -ын-</b> makes the action return to the doer: жуу (wash) → <b>жуыну</b> (wash oneself), кию (wear) → <b>киіну</b> (get dressed).</p>`
+}, [
+  'кию|to wear|👕|w',
+  'киіну|to get dressed|👚|w',
+  'жуыну|to wash oneself|🚿|w',
+  'оқыту|to teach|🧑‍🏫|w',
+  'үйрету|to teach (a skill)|🎓|w',
+  'пісіру|to cook|🍳|w',
+  'Мен балаға қазақ тілін үйретемін|I teach the child Kazakh|🧒|s',
+  'Мұғалім оқушыларды оқытады|The teacher teaches the pupils|🏫|s',
+  'Ол киініп жатыр|He/she is getting dressed|👚|s'
+]);
+
+/* ---------------- C2 ---------------- */
+U('c2-society', 'C2', 'Society and state', '🏛️', null, [
+  'мемлекет|state|🏛️|w',
+  'үкімет|government|🏢|w',
+  'заң|law|⚖️|w',
+  'қоғам|society|👥|w',
+  'азамат|citizen|🪪|w',
+  'құқық|right, law|📜|w',
+  'еркіндік|freedom|🕊️|w',
+  'тәуелсіздік|independence|🇰🇿|w',
+  'сайлау|election|🗳️|w',
+  'Қазақстан — тәуелсіз мемлекет|Kazakhstan is an independent state|🇰🇿|s',
+  'Әр азаматтың құқығы бар|Every citizen has rights|📜|s'
+]);
+
+U('c2-science', 'C2', 'Science and education', '🔬', null, [
+  'ғылым|science|🔬|w',
+  'білім|knowledge, education|🎓|w',
+  'ғалым|scientist|🧑‍🔬|w',
+  'зерттеу|research|🔎|w',
+  'тарих|history|🏺|w',
+  'әдебиет|literature|📚|w',
+  'мәдениет|culture|🎭|w',
+  'экономика|economy|📈|w',
+  'Білім — болашақтың кілті|Education is the key to the future|🔑|s',
+  'Ол ғылыммен айналысады|He/she is engaged in science|🔬|s'
+]);
+
+U('c2-abstract', 'C2', 'Abstract ideas', '💡', null, [
+  'мүмкіндік|opportunity|🚪|w',
+  'жауапкершілік|responsibility|⚖️|w',
+  'даму|development|📈|w',
+  'мәселе|problem, issue|🧩|w',
+  'шешім|decision|✅|w',
+  'нәтиже|result|🏁|w',
+  'мақсат|goal|🎯|w',
+  'өзгеріс|change|🔄|w',
+  'Бұл мәселені талқылау қажет|This issue needs to be discussed|🧩|s',
+  'Біз нәтижеге жеттік|We reached the result|🏁|s',
+  'Әр шешімнің жауапкершілігі бар|Every decision carries responsibility|⚖️|s'
+]);
+
+U('c2-formal', 'C2', 'Formal writing', '✉️', null, [
+  'Құрметті әріптестер|Dear colleagues|✉️|p',
+  'Назарыңызға рахмет|Thank you for your attention|🙏|p',
+  'Сізге алғыс білдіремін|I express my gratitude to you|🙏|s',
+  'Өтінішімді қарауыңызды сұраймын|I ask you to consider my request|📝|s',
+  'Құрметпен|With respect|✍️|p',
+  'Хабарласыңыз|Please get in touch|📞|p'
+]);
+
+/* ---------------- C3 ---------------- */
+U('c3-literature', 'C3', 'Literature and song', '🪕', null, [
+  'ақын|poet|🖋️|w',
+  'жазушы|writer|✍️|w',
+  'өлең|poem|📜|w',
+  'жыр|epic song|🎶|w',
+  'жырау|bard|🪕|w',
+  'айтыс|poetic contest|🎤|w',
+  'күй|instrumental piece|🎼|w',
+  'Абай Құнанбайұлы — ұлы ақын|Abai Kunanbaiuly is a great poet|🖋️|s',
+  'Абайдың «Қара сөздері»|Abai\'s "Book of Words"|📖|s',
+  'Мұхтар Әуезов «Абай жолы» романын жазды|Mukhtar Auezov wrote the novel "Abai Zholy"|📚|s'
+]);
+
+U('c3-values', 'C3', 'Tradition and values', '🤲', null, [
+  'құрмет|respect|🙇|w',
+  'ізет|courtesy|🤝|w',
+  'ибалы|modest, well-mannered|😌|w',
+  'қонақжайлылық|hospitality|🫖|w',
+  'шежіре|genealogy|🌳|w',
+  'ата-баба|ancestors|👴|w',
+  'салт-дәстүр|customs and traditions|🎎|w',
+  'Жеті атасын білмеген — жетесіз|One who does not know his seven ancestors lacks sense|🌳|s',
+  'Қонақ келсе, құт келеді|When a guest comes, blessing comes|🧳|s',
+  'Ата-бабамыздың салт-дәстүрін құрметтейміз|We honor the customs of our ancestors|🎎|s'
+]);
+
+U('c3-nuance', 'C3', 'Register and nuance', '🎩', {
+  t: 'Choosing the right tone',
+  h: `<p>Use <b>сіз</b> and the <b>-ыңыз / -іңіз</b> endings with strangers, elders and in writing. Use <b>сен</b> with friends and children.</p>
+<p>Kazakhs address people by kinship words: <b>аға</b> (older man), <b>апай</b> (older woman), <b>ағай</b> (respectful, sir). Using these is warmer than a bare "excuse me".</p>
+<p>Short exclamations carry feeling: <b>Әттең!</b> (what a pity), <b>Жарайсың!</b> (well done), <b>Жолың болсын!</b> (safe travels).</p>`
+}, [
+  'Ассалаумағалейкүм|Peace be upon you|🤝|p',
+  'Уағалейкумассалам|And peace be upon you|🤝|p',
+  'Ағай, көмектесіп жіберіңізші|Sir, could you help me please?|🙏|s',
+  'Апай, кешіріңіз|Ma\'am, excuse me|🙇|s',
+  'Шын жүректен рақмет|Thank you from the heart|💛|s',
+  'Ой, қандай әдемі!|Oh, how beautiful!|😍|s',
+  'Әттең!|What a pity!|😔|p',
+  'Жарайсың!|Well done!|👏|p',
+  'Жолың болсын!|Have a good trip!|🛣️|p',
+  'Аман болыңыз|Take care|🌿|p'
+]);
+/* ---------------- Extra advanced units (C1-C3) ---------------- */
+U('c1-opinion', 'C1', 'Giving opinions', '💭', null, [
+  'пікір|opinion|💭|w',
+  'дәлел|argument, evidence|🧾|w',
+  'келісу|to agree|🤝|w',
+  'қарсы|against|🙅|w',
+  'Менің ойымша|In my opinion|💭|p',
+  'Не ойлайсыз?|What do you think? (formal)|🤔|p',
+  'Бұл рас|That is true|✅|p',
+  'Мен онымен келісемін|I agree with that|👍|s',
+  'Мен онымен келіспеймін|I disagree with that|👎|s',
+  'Бұл дұрыс емес|This is not correct|❌|s',
+  'Мен бұған қарсымын|I am against this|🙅|s'
+]);
+
+U('c1-reported', 'C1', 'Reporting what was said', '🗨️', {
+  t: 'Quoting and reporting (деп)',
+  h: `<p>A direct quote is followed by <b>деді</b> (said): Ол «Мен барамын» <b>деді</b>.</p>
+<p>In reported speech the quote loses its quotation marks and takes <b>деп</b> before the verb of saying or thinking: Ол барамын <b>деп</b> айтты (he/she said that he/she would go).</p>
+<p>The ending <b>-атын / -етін</b> describes something that will happen or usually happens: келет<b>ін</b> adam – a person who is coming. With a possessive and accusative: оның келетін<b>ін</b> білемін – I know that he/she will come.</p>`
+}, [
+  'айту|to say, to tell|🗣️|w',
+  'сұрау|to ask|🙋|w',
+  'жауап беру|to answer|💬|w',
+  'деп|that, "…" (quotative)|🗨️|w',
+  'Ол «Мен барамын» деді|He/she said "I will go"|🗨️|s',
+  'Ол барамын деп айтты|He/she said that he/she would go|🗨️|s',
+  'Ол менен «Қайда барасың?» деп сұрады|He/she asked me "Where are you going?"|🙋|s',
+  'Мен оның келетінін білемін|I know that he/she will come|🧠|s',
+  'Сен не деп ойлайсың?|What do you think?|🤔|s'
+]);
+
+U('c1-media', 'C1', 'News and media', '📰', null, [
+  'жаңалық|news|📰|w',
+  'газет|newspaper|🗞️|w',
+  'журнал|magazine|📔|w',
+  'мақала|article|📄|w',
+  'сұхбат|interview|🎙️|w',
+  'хабарлама|announcement, message|📢|w',
+  'күнде|every day|📆|w',
+  'Мен жаңалықтарды күнде оқимын|I read the news every day|📰|s',
+  'Бұл мақала өте қызықты|This article is very interesting|📄|s',
+  'Ол газетке сұхбат берді|He/she gave an interview to a newspaper|🎙️|s'
+]);
+
+U('c1-work', 'C1', 'Work and career', '💼', null, [
+  'мамандық|profession|🧑‍💼|w',
+  'қызметкер|employee|👔|w',
+  'бастық|boss|🧑‍✈️|w',
+  'жиналыс|meeting|🧑‍🤝‍🧑|w',
+  'жалақы|salary|💵|w',
+  'келісімшарт|contract|📝|w',
+  'тәжірибе|experience|🎖️|w',
+  'Мен инженер болып жұмыс істеймін|I work as an engineer|👷|s',
+  'Бүгін жиналыс болады|There will be a meeting today|🧑‍🤝‍🧑|s',
+  'Менің жұмыс тәжірибем бар|I have work experience|🎖️|s'
+]);
+
+U('c1-modal', 'C1', 'Must, may, need', '✔️', {
+  t: 'Need, permission and prohibition',
+  h: `<p><b>керек</b> = needed. With a noun it says what you need: Маған су <b>керек</b> (I need water – "to me, water is needed").</p>
+<p>With a verb in the dictionary form it means "must": Маған бару <b>керек</b> – I have to go. Add a possessive ending for the doer: тұру<b>ым</b> керек – I have to get up.</p>
+<p>For permission use the form in <b>-уға / -уге</b> + <b>болады</b> (allowed) or <b>болмайды</b> (not allowed): отыруға <b>болады</b> – you may sit; шегуге <b>болмайды</b> – smoking is forbidden.</p>`
+}, [
+  'керек|needed, necessary|✔️|w',
+  'болады|is allowed, is fine|🆗|w',
+  'болмайды|is not allowed|🚫|w',
+  'ерте|early|🌅|w',
+  'Маған су керек|I need water|💧|s',
+  'Маған бару керек|I have to go|🚶|s',
+  'Саған көмек керек пе?|Do you need help?|🤝|s',
+  'Мұнда отыруға бола ма?|May I sit here?|🪑|s',
+  'Мұнда темекі шегуге болмайды|Smoking is not allowed here|🚭|s',
+  'Мен ертең ерте тұруым керек|I have to get up early tomorrow|⏰|s'
+]);
+
+U('c2-nature', 'C2', 'Nature and environment', '🏞️', null, [
+  'табиғат|nature|🌿|w',
+  'қоршаған орта|environment|🌍|w',
+  'тау|mountain|⛰️|w',
+  'өзен|river|🏞️|w',
+  'көл|lake|🏝️|w',
+  'орман|forest|🌲|w',
+  'дала|steppe|🌾|w',
+  'шөл|desert|🏜️|w',
+  'теңіз|sea|🌊|w',
+  'Қазақстанда дала өте кең|The steppe in Kazakhstan is very wide|🌾|s',
+  'Табиғатты қорғау — біздің міндетіміз|Protecting nature is our duty|🌿|s',
+  'Өзен таудан басталады|The river begins in the mountains|⛰️|s'
+]);
+
+U('c2-health', 'C2', 'Health and medicine', '🩺', null, [
+  'денсаулық|health|💪|w',
+  'ауру|illness|🤒|w',
+  'дәрі|medicine|💊|w',
+  'ем|treatment|🩺|w',
+  'жөтел|cough|😷|w',
+  'тұмау|flu|🤧|w',
+  'температура|fever, temperature|🌡️|w',
+  'Менің температурам бар|I have a fever|🌡️|s',
+  'Бұл дәріні күніне екі рет ішіңіз|Take this medicine twice a day|💊|s',
+  'Денсаулық — үлкен байлық|Health is a great wealth|💪|s'
+]);
+
+U('c2-economy', 'C2', 'Money and business', '📊', null, [
+  'баға|price|🏷️|w',
+  'сауда|trade|🛒|w',
+  'нарық|market (economic)|📊|w',
+  'табыс|income|💰|w',
+  'шығын|expense|💸|w',
+  'салық|tax|🧾|w',
+  'несие|loan, credit|🏦|w',
+  'кәсіпкер|entrepreneur|🧑‍💼|w',
+  'Бағалар өсіп жатыр|Prices are rising|📈|s',
+  'Ол өз бизнесін ашты|He/she opened their own business|🏪|s',
+  'Салық төлеу — әр азаматтың міндеті|Paying taxes is every citizen\'s duty|🧾|s'
+]);
+
+U('c2-tech', 'C2', 'Technology', '💻', {
+  t: 'Negative commands',
+  h: `<p>To say "do not…", add <b>-ма / -ме</b> (or <b>-ба / -бе / -па / -пе</b>) to the verb stem before the command ending.</p>
+<ul><li>informal: ұмыт<b>па</b> – do not forget</li><li>formal: ұмыт<b>паңыз</b> – please do not forget</li><li>қорық<b>паңыз</b> – do not be afraid</li></ul>`
+}, [
+  'компьютер|computer|💻|w',
+  'интернет|internet|🌐|w',
+  'бағдарлама|program, software|🧮|w',
+  'қосымша|app, supplement|📲|w',
+  'деректер|data|🗂️|w',
+  'желі|network|🕸️|w',
+  'құпиясөз|password|🔑|w',
+  'жасанды интеллект|artificial intelligence|🤖|w',
+  'Мен жаңа қосымшаны жүктедім|I downloaded a new app|📲|s',
+  'Жасанды интеллект өмірімізді өзгертіп жатыр|AI is changing our lives|🤖|s',
+  'Құпиясөзіңізді ұмытпаңыз|Do not forget your password|🔑|s'
+]);
+
+U('c3-history', 'C3', 'History and identity', '🏹', {
+  t: 'Passive verbs (-ыл- / -іл- / -н- / -л-)',
+  h: `<p>A suffix before the tense ending turns "somebody does it" into "it gets done".</p>
+<ul><li>құру (to found) → құр<b>ыл</b>ды – was founded</li><li>бөлу (to divide) → бөл<b>ін</b>еді – is divided</li><li>жазу (to write) → жаз<b>ыл</b>ады – is written</li><li>ашу (to open) → аш<b>ыл</b>ады – is opened</li></ul>
+<p>After a consonant <b>-ыл- / -іл-</b>, after л <b>-ын- / -ін-</b>, after a vowel <b>-н-</b> or <b>-л-</b>.</p>`
+}, [
+  'хан|khan|👑|w',
+  'хандық|khanate|🏰|w',
+  'жүз|zhuz (tribal union)|🧭|w',
+  'батыр|hero, warrior|🛡️|w',
+  'көшпелі|nomadic|🐪|w',
+  'Қазақ хандығы 1465 жылы құрылды|The Kazakh Khanate was founded in 1465|🏰|s',
+  'Қазақ халқы үш жүзге бөлінеді|The Kazakh people are divided into three zhuzes|🧭|s',
+  'Қазақтар ежелден көшпелі халық болған|Kazakhs have long been a nomadic people|🐪|s',
+  'Тәуелсіздік күні — он алтыншы желтоқсан|Independence Day is the sixteenth of December|🇰🇿|s'
+]);
+
+U('c3-idioms', 'C3', 'Idioms', '🪞', {
+  t: 'Body words in idioms',
+  h: `<p>Kazakh builds many idioms from body words: <b>қол</b> (hand), <b>көз</b> (eye), <b>тіл</b> (tongue), <b>жүрек</b> (heart).</p>
+<ul><li><b>қолы ашық</b> – literally "open-handed", generous</li><li><b>көзі ашық</b> – "open-eyed", well-informed</li><li><b>тілі ащы</b> – "bitter-tongued", sharp-spoken</li></ul>
+<p>Learn each idiom as a whole. A word-by-word translation rarely works.</p>`
+}, [
+  'қолы ашық|generous|🤲|p',
+  'көзі ашық|well-informed|👁️|p',
+  'тілі ащы|sharp-tongued|🌶️|p',
+  'ойға батты|fell deep in thought|💭|p',
+  'бір ауыздан|unanimously|🗳️|p',
+  'Ақ жол!|Good luck on your way!|🛣️|p',
+  'Ақ тілекпен|With best wishes|💌|p',
+  'Ол қолы ашық адам|He/she is a generous person|🤲|s',
+  'Біз бір ауыздан келістік|We agreed unanimously|🗳️|s'
+]);
+
+U('c3-proverbs2', 'C3', 'More proverbs', '📜', null, [
+  'Тіл тас жарады, тас жармаса бас жарады|The tongue splits stone, and if not stone, then a head|🗣️|s',
+  'Көш жүре түзеледі|The caravan straightens out as it moves|🐪|s',
+  'Көп түкірсе көл болады|Many drops of spit make a lake|🏞️|s',
+  'Атадан ұл туса игі, ата жолын қуса игі|A son born to a father is good, one who follows his father\'s path is better|👨‍👦|s'
+]);
+
+U('c3-rhetoric', 'C3', 'Building an argument', '🧠', null, [
+  'яғни|that is|➡️|w',
+  'мысалы|for example|📌|w',
+  'дегенмен|however|↔️|w',
+  'сондай-ақ|also, as well|➕|w',
+  'сонымен қатар|in addition|➕|p',
+  'біріншіден|firstly|1️⃣|w',
+  'екіншіден|secondly|2️⃣|w',
+  'түптеп келгенде|ultimately|🎯|p',
+  'Біріншіден, бұл уақытты үнемдейді|Firstly, this saves time|⏳|s',
+  'Дегенмен, бұл оңай емес|However, this is not easy|🧗|s',
+  'Қорытындылай келе, біз келісеміз|In conclusion, we agree|🤝|s'
+]);
+
+U('c3-hospitality', 'C3', 'At the table', '🫖', null, [
+  'дастархан|spread table, hospitality|🍽️|w',
+  'бата|blessing|🙏|w',
+  'төр|place of honor|🪑|w',
+  'шақыру|to invite|💌|w',
+  'Қош келдіңіз|Welcome|👋|p',
+  'Ас болсын|Enjoy your meal|🍽️|p',
+  'Төрге шығыңыз|Please take the place of honor|🪑|s',
+  'Дастарханға қош келдіңіз|Welcome to our table|🫖|s',
+  'Мен сізді тойға шақырамын|I invite you to the celebration|💌|s'
+]);
+
+/* Keep levels in order after the extra units were added */
+(function () {
+  const order = Object.keys(LEVELS);
+  UNITS.sort((a, b) => order.indexOf(a.lv) - order.indexOf(b.lv));
+})();
+
+</script>
+<script>
+/* ================= Engine ================= */
+const KEY = 'qazaqsha-v1';
+const DAY = 86400000;
+const INTERVALS = [0, 1, 2, 4, 8, 16, 35]; // days per Leitner box (box 1..6)
+const GOAL = 50;
+const ALL = UNITS.flatMap(u => u.items);
+const BYID = Object.fromEntries(ALL.map(i => [i.id, i]));
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function dayKey(d = new Date()) { const p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+function yesterdayKey() { const d = new Date(); d.setDate(d.getDate() - 1); return dayKey(d); }
+
+function fresh() {
+  return { xp: 0, streak: { n: 0, last: '', best: 0 }, hist: {}, done: {}, items: {}, unlockAll: false, updated: 0 };
+}
+let S = fresh();
+let cloud = { ref: null, ok: false, timer: null, busy: false, status: 'This device only' };
+
+function merge(r) {
+  const f = fresh();
+  if (!r || typeof r !== 'object') return f;
+  return Object.assign(f, r, { streak: Object.assign(f.streak, r.streak || {}) });
+}
+function loadLocal() {
+  try { const raw = localStorage.getItem(KEY); if (raw) S = merge(JSON.parse(raw)); } catch (e) { /* storage blocked */ }
+}
+function save() {
+  S.updated = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ }
+  if (cloud.ok) {
+    clearTimeout(cloud.timer);
+    cloud.timer = setTimeout(pushCloud, 1500);
+  }
+}
+
+/* ---- portable .qzks progress backups ---- */
+const BACKUP_FORMAT = 'qazaqsha-progress';
+const BACKUP_VERSION = 1;
+function exportProgress() {
+  const backup = {
+    format: BACKUP_FORMAT,
+    version: BACKUP_VERSION,
+    exportedAt: new Date().toISOString(),
+    progress: S
+  };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'qazaqsha-progress-' + dayKey() + '.qzks';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast('Progress backup exported');
+}
+function importProgressFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const backup = JSON.parse(String(reader.result || ''));
+      if (!backup || backup.format !== BACKUP_FORMAT || backup.version !== BACKUP_VERSION ||
+          !backup.progress || typeof backup.progress !== 'object' || Array.isArray(backup.progress)) {
+        throw new Error('That is not a supported Qazaqsha backup.');
+      }
+      const p = backup.progress;
+      if (!Number.isFinite(p.xp) || p.xp < 0 || !p.streak || typeof p.streak !== 'object' ||
+          !p.hist || typeof p.hist !== 'object' || !p.done || typeof p.done !== 'object' ||
+          !p.items || typeof p.items !== 'object' || typeof p.unlockAll !== 'boolean') {
+        throw new Error('The backup is missing required progress data.');
+      }
+      const restored = fresh();
+      restored.xp = Math.floor(p.xp);
+      restored.streak = {
+        n: Number.isFinite(p.streak.n) ? Math.max(0, Math.floor(p.streak.n)) : 0,
+        last: typeof p.streak.last === 'string' ? p.streak.last : '',
+        best: Number.isFinite(p.streak.best) ? Math.max(0, Math.floor(p.streak.best)) : 0
+      };
+      for (const [day, xp] of Object.entries(p.hist)) {
+        if (/^\\d{4}-\\d{2}-\\d{2}$/.test(day) && Number.isFinite(xp) && xp >= 0)
+          restored.hist[day] = Math.floor(xp);
+      }
+      for (const u of UNITS) {
+        const done = p.done[u.id];
+        if (Number.isFinite(done)) restored.done[u.id] = Math.max(0, Math.min(CHUNKS[u.id].length, Math.floor(done)));
+      }
+      for (const item of ALL) {
+        const v = p.items[item.id];
+        if (!v || typeof v !== 'object') continue;
+        restored.items[item.id] = {
+          box: Number.isFinite(v.box) ? Math.max(1, Math.min(6, Math.floor(v.box))) : 1,
+          due: Number.isFinite(v.due) ? Math.max(0, v.due) : 0,
+          seen: Number.isFinite(v.seen) ? Math.max(0, Math.floor(v.seen)) : 0,
+          wrong: Number.isFinite(v.wrong) ? Math.max(0, Math.floor(v.wrong)) : 0
+        };
+      }
+      restored.unlockAll = p.unlockAll;
+      restored.updated = Date.now();
+      if (!confirm('Import this Qazaqsha backup? Your current progress on this device will be replaced.')) return;
+      S = restored;
+      save();
+      resetArm = false;
+      toast('Progress restored successfully');
+    } catch (err) {
+      alert(err.message || 'Could not read that backup file.');
+    }
+  };
+  reader.onerror = () => alert('Could not read that file. Please try again.');
+  reader.readAsText(file);
+}
+async function pushCloud() {
+  if (cloud.busy) { cloud.timer = setTimeout(pushCloud, 1500); return; }
+  cloud.busy = true;
+  try {
+    await cloud.ref.set({ json: JSON.stringify(S), updated: S.updated });
+    cloud.status = 'Saved to your account';
+  } catch (e) { cloud.status = 'This device only (sync unavailable)'; }
+  cloud.busy = false;
+  if (typeof onCloudStatus === 'function') onCloudStatus();
+}
+async function initCloud() {
+  try {
+    const c = window.claude;
+    if (!c || !c.use) return;
+    const [db, user] = await Promise.all([c.use('db'), c.use('user')]);
+    if (!db || !user) return;
+    const id = await user.id();
+    if (!id) return;
+    cloud.ref = db.doc('data/users/' + id + '/profile');
+    const snap = await cloud.ref.get();
+    if (snap.exists) {
+      const d = snap.data() || {};
+      let remote = null;
+      try { remote = JSON.parse(d.json || 'null'); } catch (e) { /* bad json */ }
+      if (remote && (remote.updated || 0) > (S.updated || 0)) {
+        S = merge(remote);
+        try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ }
+        if (typeof render === 'function') render();
+      }
+    }
+    cloud.ok = true;
+    cloud.status = 'Saved to your account';
+    if (S.updated) { clearTimeout(cloud.timer); cloud.timer = setTimeout(pushCloud, 800); }
+    if (typeof onCloudStatus === 'function') onCloudStatus();
+  } catch (e) { cloud.status = 'This device only'; }
+}
+
+/* ---- streak and XP ---- */
+function streakNow() {
+  const s = S.streak;
+  if (s.last === dayKey() || s.last === yesterdayKey()) return s.n;
+  return 0;
+}
+function todayXp() { return S.hist[dayKey()] || 0; }
+function addXp(n) {
+  if (n <= 0) return;
+  const t = dayKey();
+  S.xp += n;
+  S.hist[t] = (S.hist[t] || 0) + n;
+  const s = S.streak;
+  if (s.last !== t) {
+    s.n = s.last === yesterdayKey() ? s.n + 1 : 1;
+    s.last = t;
+    if (s.n > s.best) s.best = s.n;
+  }
+  const keys = Object.keys(S.hist).sort();
+  while (keys.length > 60) delete S.hist[keys.shift()];
+}
+
+/* ---- spaced repetition ---- */
+function st(id) { return S.items[id]; }
+function learned(id) { return !!S.items[id] && S.items[id].box > 0; }
+function dueItems() {
+  const now = Date.now();
+  return ALL.filter(i => { const s = st(i.id); return s && s.box > 0 && s.due <= now; })
+    .sort((a, b) => st(a.id).due - st(b.id).due);
+}
+function learnedItems() { return ALL.filter(i => learned(i.id)); }
+function weakItems() {
+  return learnedItems().map(i => {
+    const s = st(i.id), tot = s.right + s.wrong;
+    return { i, score: (s.wrong + 1) / (tot + 2) + (7 - s.box) * 0.04 };
+  }).filter(x => st(x.i.id).wrong > 0 || st(x.i.id).box <= 2)
+    .sort((a, b) => b.score - a.score).map(x => x.i);
+}
+function grade(id, ok) {
+  const s = S.items[id] || (S.items[id] = { box: 0, due: 0, right: 0, wrong: 0 });
+  if (ok) { s.right++; s.box = Math.min(6, Math.max(1, s.box + 1)); }
+  else { s.wrong++; s.box = Math.max(1, Math.min(s.box, 2) - (s.box > 1 ? 1 : 0)); }
+  s.due = Date.now() + INTERVALS[s.box] * DAY - (ok ? 0 : INTERVALS[s.box] * DAY * 0.5);
+}
+function introduce(id, hadMistake) {
+  if (learned(id)) return;
+  S.items[id] = { box: 1, due: Date.now() + (hadMistake ? 6 * 3600000 : DAY), right: hadMistake ? 0 : 1, wrong: hadMistake ? 1 : 0 };
+}
+
+/* ---- units and lessons ---- */
+function lessonChunks(u) {
+  const n = u.items.length, k = Math.max(1, Math.round(n / 5));
+  const base = Math.floor(n / k), extra = n % k, out = [];
+  let p = 0;
+  for (let i = 0; i < k; i++) { const sz = base + (i < extra ? 1 : 0); out.push(u.items.slice(p, p + sz)); p += sz; }
+  return out;
+}
+const CHUNKS = Object.fromEntries(UNITS.map(u => [u.id, lessonChunks(u)]));
+function unitDone(u) { return (S.done[u.id] || 0) >= CHUNKS[u.id].length; }
+function unitUnlocked(idx) { return S.unlockAll || idx === 0 || unitDone(UNITS[idx - 1]); }
+function currentUnitIndex() { const i = UNITS.findIndex(u => !unitDone(u)); return i < 0 ? UNITS.length - 1 : i; }
+
+/* ---- exercises ---- */
+const FOLD = { 'ә': 'а', 'ғ': 'г', 'қ': 'к', 'ң': 'н', 'ө': 'о', 'ұ': 'у', 'ү': 'у', 'һ': 'х', 'і': 'и', 'ы': 'и', 'й': 'и', 'ё': 'е' };
+const norm = s => s.toLowerCase().replace(/[.,!?;:«»"“”—–-]/g, ' ').replace(/\s+/g, ' ').trim();
+const fold = s => norm(s).replace(/./g, c => FOLD[c] || c);
+
+function distractors(item, field, n) {
+  const seen = new Set([item[field]]);
+  const pools = [
+    ALL.filter(i => i.unit === item.unit),
+    ALL.filter(i => i.lv === item.lv),
+    ALL
+  ];
+  const out = [];
+  for (const pool of pools) {
+    for (const c of shuffle(pool)) {
+      if (out.length >= n) return out;
+      if (c.id === item.id || c.t !== item.t && pool === pools[2] && Math.random() < 0.5) continue;
+      if (seen.has(c[field]) || (field === 'kz' && c.en === item.en)) continue;
+      seen.add(c[field]); out.push(c[field]);
+    }
+  }
+  return out;
+}
+function tokens(kz) { return kz.split(' ').filter(Boolean); }
+
+function makeEx(item, kind) {
+  if (kind === 'build' && tokens(item.kz).length < 2) kind = 'type';
+  if (kind === 'pic' && !item.pic) kind = 'k2e';
+  const base = { type: 'ex', kind, item };
+  if (kind === 'pic') {
+    return Object.assign(base, { prompt: 'Which word matches the picture?', opts: shuffle([item.kz, ...distractors(item, 'kz', 3)]), answer: item.kz });
+  }
+  if (kind === 'k2e') {
+    return Object.assign(base, { prompt: 'What does this mean?', opts: shuffle([item.en, ...distractors(item, 'en', 3)]), answer: item.en });
+  }
+  if (kind === 'e2k') {
+    return Object.assign(base, { prompt: 'Choose the Kazakh', opts: shuffle([item.kz, ...distractors(item, 'kz', 3)]), answer: item.kz });
+  }
+  if (kind === 'build') {
+    const own = tokens(item.kz);
+    const extra = [];
+    for (const d of shuffle(ALL.filter(i => i.id !== item.id && i.unit === item.unit))) {
+      for (const t of tokens(d.kz)) if (!own.includes(t) && !extra.includes(t) && extra.length < 2) extra.push(t);
+      if (extra.length >= 2) break;
+    }
+    return Object.assign(base, { prompt: 'Write this in Kazakh', bank: shuffle(own.concat(extra)), answer: item.kz });
+  }
+  return Object.assign(base, { kind: 'type', prompt: 'Type it in Kazakh', answer: item.kz });
+}
+function recognitionKind(item) { return item.pic && item.t === 'w' ? (Math.random() < 0.6 ? 'pic' : 'k2e') : 'k2e'; }
+function productionKind(item) {
+  if (item.t === 'w') return Math.random() < 0.5 ? 'e2k' : 'type';
+  return tokens(item.kz).length >= 2 ? (Math.random() < 0.7 ? 'build' : 'e2k') : 'e2k';
+}
+function checkAnswer(ex, given) {
+  if (ex.kind === 'type') {
+    const exact = norm(given) === norm(ex.answer);
+    if (exact) return { ok: true };
+    if (fold(given) === fold(ex.answer)) return { ok: true, almost: true };
+    return { ok: false };
+  }
+  if (ex.kind === 'build') return { ok: norm(given) === norm(ex.answer) };
+  return { ok: given === ex.answer };
+}
+function levelStats() {
+  return Object.keys(LEVELS).map(lv => {
+    const items = ALL.filter(i => i.lv === lv);
+    const l = items.filter(i => learned(i.id)).length;
+    const m = items.filter(i => learned(i.id) && st(i.id).box >= 5).length;
+    return { lv, total: items.length, learned: l, mastered: m };
+  });
+}
+/* ================= UI ================= */
+const $root = document.getElementById('root');
+const IC = {
+  logo: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="3.2"/><path d="M16 4v8.8M16 19.2V28M4 16h8.8M19.2 16H28M7.5 7.5l6.2 6.2M18.3 18.3l6.2 6.2M24.5 7.5l-6.2 6.2M13.7 18.3l-6.2 6.2"/></svg>',
+  fire: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.6 2.2c.4 2.9-.9 4.4-2.4 6.1C8.5 10.1 7 11.9 7 14.6A5.2 5.2 0 0 0 12 20a5.2 5.2 0 0 0 5-5.4c0-1.8-.7-3.2-1.7-4.4-.2 1.1-.8 1.9-1.6 2.3.3-3.6-.2-7.4-1.1-10.3z"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 5 13.5h5.5L9.5 22 19 9.8h-5.7z"/></svg>',
+  learn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>',
+  practice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/><path d="M12 8v4.2l2.8 1.8"/></svg>',
+  grammar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg>',
+  me: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.6 3.7-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  spk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+};
+const TABS = [['learn', 'Learn'], ['practice', 'Practice'], ['grammar', 'Grammar'], ['me', 'Progress']];
+let tab = 'learn', L = null, openGrammar = null, toastMsg = '', resetArm = false, speakOk = false;
+
+/* ---- speech (only if the device has a Kazakh voice) ---- */
+function refreshVoices() {
+  try { speakOk = !!(window.speechSynthesis && speechSynthesis.getVoices().some(v => /^kk/i.test(v.lang))); } catch (e) { speakOk = false; }
+}
+function speak(text) {
+  try {
+    const v = speechSynthesis.getVoices().find(x => /^kk/i.test(x.lang));
+    if (!v) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = 0.85;
+    speechSynthesis.speak(u);
+  } catch (e) { /* no speech */ }
+}
+const spkBtn = t => speakOk ? `<button class="spk" data-a="speak" data-t="${esc(t)}" aria-label="Play audio">${IC.spk}</button>` : '';
+
+/* ---- header and tabs ---- */
+function header() {
+  const sn = streakNow();
+  return `<header class="top"><div class="brand">${IC.logo}<span>Qazaqsha</span></div>
+  <div class="chip fire ${sn ? '' : 'off'}" title="Day streak">${IC.fire}<span>${sn}</span></div>
+  <div class="chip xp" title="Total XP">${IC.bolt}<span>${S.xp}</span></div></header>`;
+}
+function tabbar() {
+  return `<nav class="tabs" aria-label="Sections"><div class="tabs-in" role="tablist">${TABS.map(([k, n]) =>
+    `<button class="tab" role="tab" aria-selected="${tab === k}" data-a="tab" data-k="${k}">${IC[k === 'me' ? 'me' : k]}<span>${n}</span></button>`).join('')}</div></nav>`;
+}
+
+/* ---- Learn ---- */
+function goalCard() {
+  const x = todayXp(), p = Math.min(100, Math.round(x / GOAL * 100));
+  return `<section class="card goal"><div class="goal-row"><span>Daily goal</span><span>${x} / ${GOAL} XP</span></div>
+  <div class="bar gold"><i style="width:${p}%"></i></div>
+  <p class="note">${x >= GOAL ? 'Goal reached. Keep going if you like.' : 'Earn ' + (GOAL - x) + ' more XP today to keep your streak strong.'}</p></section>`;
+}
+function learnView() {
+  const cur = currentUnitIndex();
+  let html = goalCard(), lastLv = '';
+  UNITS.forEach((u, idx) => {
+    if (u.lv !== lastLv) {
+      lastLv = u.lv;
+      const ls = levelStats().find(x => x.lv === u.lv);
+      html += `<div class="lvl"><b>${u.lv}</b><span>${LEVELS[u.lv]}</span><em>${ls.learned}/${ls.total} learned</em></div>`;
+    }
+    const open = unitUnlocked(idx), chunks = CHUNKS[u.id], d = S.done[u.id] || 0, done = unitDone(u);
+    const chips = chunks.map((c, ci) => {
+      const state = ci < d ? 'done' : ci === d ? 'cur' : 'lock';
+      const dis = !open || (state === 'lock' && !S.unlockAll);
+      const label = state === 'done' ? IC.check : dis ? IC.lock : String(ci + 1);
+      return `<button class="les ${dis ? '' : state}" ${dis ? 'disabled' : ''} data-a="lesson" data-u="${idx}" data-c="${ci}" aria-label="Lesson ${ci + 1}${state === 'done' ? ', completed' : ''}">${label}</button>`;
+    }).join('');
+    const gram = u.grammar && open ? `<button class="les gram" data-a="gram" data-id="${u.id}">Grammar</button>` : '';
+    html += `<article class="card unit ${open ? '' : 'locked'} ${done ? 'done' : ''}" id="u-${idx}" ${idx === cur ? 'data-cur="1"' : ''}>
+      <div class="unit-h"><div class="unit-ic">${u.icon}</div><div><div class="unit-t">${esc(u.title)}</div>
+      <div class="unit-s">${u.items.length} items · ${chunks.length} lesson${chunks.length > 1 ? 's' : ''}${u.grammar ? ' · grammar' : ''}</div></div></div>
+      <div class="lessons">${chips}${gram}</div></article>`;
+  });
+  return html;
+}
+
+/* ---- Practice ---- */
+function practiceView() {
+  const due = dueItems().length, lrn = learnedItems().length, weak = weakItems().length;
+  const pics = learnedItems().filter(i => i.pic && i.t === 'w').length;
+  const sents = learnedItems().filter(i => i.t !== 'w' && tokens(i.kz).length > 1).length;
+  const card = (act, ic, t, s, n, dis, main) => `<button class="pcard ${main ? 'main' : ''}" data-a="practice" data-m="${act}" ${dis ? 'disabled' : ''}>
+    <div class="pc-ic">${ic}</div><div><div class="pc-t">${t}</div><div class="pc-s">${s}</div></div><div class="pc-n">${n}</div></button>`;
+  let h = `<h2 class="sec">Practice sessions</h2>`;
+  if (!lrn) h += `<div class="card"><p><b>Nothing to practise yet.</b></p><p class="note">Finish your first lesson on the Learn tab. Every word you meet joins your review schedule here.</p></div>`;
+  h += `<div class="plist">` +
+    card('review', '🔁', 'Spaced review', due ? 'Words that are ready to come back' : 'Nothing is due right now', due, !due, true) +
+    card('weak', '🎯', 'Weak spots', 'Words you miss most often', weak, !weak) +
+    card('mix', '🎲', 'Quick mix', '10 random things you have learned', lrn, !lrn) +
+    card('pictures', '🖼️', 'Picture quiz', 'Match words to their pictures', pics, !pics) +
+    card('builder', '🧩', 'Sentence builder', 'Put phrases and sentences in order', sents, !sents) + `</div>`;
+  const next = learnedItems().filter(i => st(i.id).due > Date.now()).sort((a, b) => st(a.id).due - st(b.id).due)[0];
+  if (lrn && !due && next) {
+    const hrs = Math.max(1, Math.round((st(next.id).due - Date.now()) / 3600000));
+    h += `<p class="note" style="margin-top:14px">Next review in about ${hrs < 48 ? hrs + ' hour' + (hrs > 1 ? 's' : '') : Math.round(hrs / 24) + ' days'}.</p>`;
+  }
+  return h;
+}
+
+/* ---- Grammar ---- */
+function grammarView() {
+  let h = `<h2 class="sec">Grammar notes</h2><p class="note" style="margin-bottom:14px">Notes unlock as you reach each unit.</p>`;
+  UNITS.forEach((u, idx) => {
+    if (!u.grammar) return;
+    const open = unitUnlocked(idx);
+    if (!open) { h += `<details class="gr"><summary style="opacity:.55">${IC.lock.replace('<svg', '<svg width="18" height="18"')}<span>${esc(u.grammar.t)}</span><small>${u.lv}</small></summary></details>`; return; }
+    h += `<details class="gr" id="g-${u.id}" ${openGrammar === u.id ? 'open' : ''}><summary><span>${esc(u.grammar.t)}</span><small>${u.lv}</small></summary><div class="gbody gtxt">${u.grammar.h}</div></details>`;
+  });
+  return h;
+}
+
+/* ---- Progress ---- */
+function meView() {
+  const ls = levelStats(), lrn = ls.reduce((a, x) => a + x.learned, 0), mas = ls.reduce((a, x) => a + x.mastered, 0);
+  const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - (6 - i)); return { k: dayKey(d), n: 'SMTWTFS'[d.getDay()] }; });
+  const mx = Math.max(GOAL, ...days.map(d => S.hist[d.k] || 0));
+  let h = `<h2 class="sec">Your numbers</h2><div class="stats">
+    <div class="stat"><b>${streakNow()}</b><span>Day streak</span></div>
+    <div class="stat"><b>${S.streak.best}</b><span>Best streak</span></div>
+    <div class="stat"><b>${S.xp}</b><span>Total XP</span></div>
+    <div class="stat"><b>${lrn}</b><span>Items learned</span></div>
+    <div class="stat"><b>${mas}</b><span>Items mastered</span></div>
+    <div class="stat"><b>${UNITS.filter(unitDone).length}/${UNITS.length}</b><span>Units finished</span></div></div>`;
+  h += `<h2 class="sec">XP this week</h2><div class="card"><div class="week">${days.map(d => { const v = S.hist[d.k] || 0; return `<div class="wk"><span>${v || ''}</span><i class="${v ? '' : 'zero'}" style="height:${Math.max(4, Math.round(v / mx * 80))}px"></i><span>${d.n}</span></div>`; }).join('')}</div></div>`;
+  h += `<h2 class="sec">By level</h2><div class="card">${ls.map(x => `<div class="lvrow"><span>${x.lv}</span><div class="bar"><i style="width:${Math.round(x.learned / x.total * 100)}%"></i></div><small>${x.learned}/${x.total}</small></div>`).join('')}</div>`;
+  const words = learnedItems();
+  h += `<h2 class="sec">Word bank</h2><details class="gr"><summary><span>${words.length} learned</span><small>box 1 to 6</small></summary><div class="gbody">${words.length ? words.map(i => `<div class="wordrow"><span class="p">${i.pic || ''}</span><div><div class="k">${esc(i.kz)}</div><div class="e">${esc(i.en)}</div></div><div class="dots">${[1, 2, 3, 4, 5, 6].map(n => `<i class="${st(i.id).box >= n ? 'on' : ''}"></i>`).join('')}</div></div>`).join('') : '<p class="note">Words appear here after your first lesson.</p>'}</div></details>`;
+  h += `<h2 class="sec">Settings</h2><div class="card" style="display:grid;gap:16px">
+    <div class="row"><div><b>Unlock every lesson</b><div class="note">Skip the order if you already know some Kazakh.</div></div><button class="sw" role="switch" aria-checked="${S.unlockAll}" data-a="unlock" aria-label="Unlock every lesson"></button></div>
+    <h3 style="font-size:16px;margin-bottom:-8px">Backup progress</h3>
+    <p class="note">Save your lessons, XP, streaks, review schedule, and settings to a .qzks backup file. Importing a backup replaces the progress on this device.</p>
+    <button class="btn" data-a="export">Export progress (.qzks)</button>
+    <button class="btn ghost" data-a="import">Import progress (.qzks)</button>
+    <input id="importFile" type="file" accept=".qzks,application/json" hidden>
+    <div><button class="btn ghost" data-a="reset" style="${resetArm ? 'color:var(--bad);border-color:var(--bad)' : ''}">${resetArm ? 'Tap again to erase all progress' : 'Reset progress'}</button></div>
+    <p class="sync" id="sync">${esc(cloud.status)}</p></div>`;
+  return h;
+}
+
+/* ---- main render ---- */
+function render() {
+  if (L) { renderSheet(); return; }
+  const view = { learn: learnView, practice: practiceView, grammar: grammarView, me: meView }[tab]();
+  $root.innerHTML = `<div class="app">${header()}<main>${view}</main></div>${tabbar()}${toastMsg ? `<div class="toast" role="status">${esc(toastMsg)}</div>` : ''}`;
+}
+function onCloudStatus() { const e = document.getElementById('sync'); if (e) e.textContent = cloud.status; }
+function toast(m) { toastMsg = m; render(); setTimeout(() => { toastMsg = ''; if (!L) render(); }, 2200); }
+function goTab(k, scrollTo) {
+  tab = k; resetArm = false;
+  if (location.hash !== '#' + k) { try { history.replaceState(null, '', '#' + k); } catch (e) { location.hash = k; } }
+  render();
+  requestAnimationFrame(() => {
+    if (scrollTo) { const el = document.getElementById(scrollTo); if (el) { el.scrollIntoView({ block: 'start' }); return; } }
+    if (k === 'learn') { const c = document.querySelector('[data-cur]'); if (c) c.scrollIntoView({ block: 'center' }); else window.scrollTo(0, 0); }
+    else window.scrollTo(0, 0);
+  });
+}
+/* ================= Lessons and practice ================= */
+function newSession(o) {
+  const steps = o.steps;
+  return Object.assign({ steps, i: 0, prog: 0, progTotal: steps.length, correct: 0, mistakes: 0, xp: 0, itemMistake: {}, res: null, sel: null, built: [], typed: '', quit: false, finished: false }, o, { steps });
+}
+function startLesson(ui, ci) {
+  const u = UNITS[ui], items = CHUNKS[u.id][ci], steps = [];
+  if (ci === 0 && u.grammar) steps.push({ type: 'grammar', g: u.grammar });
+  items.forEach(i => steps.push({ type: 'intro', item: i }));
+  shuffle(items).forEach(i => steps.push(makeEx(i, recognitionKind(i))));
+  shuffle(items).forEach(i => steps.push(makeEx(i, productionKind(i))));
+  L = newSession({ kind: 'lesson', title: u.title, steps, ui, ci, items });
+  render();
+}
+function practiceKind(i) {
+  const b = st(i.id) ? st(i.id).box : 1;
+  if (b <= 2) return recognitionKind(i);
+  if (b <= 4) return productionKind(i);
+  return i.t === 'w' ? 'type' : 'build';
+}
+function startPractice(mode) {
+  let items = [], kindFn = practiceKind, title = 'Practice';
+  if (mode === 'review') { items = dueItems().slice(0, 12); title = 'Spaced review'; }
+  else if (mode === 'weak') { items = weakItems().slice(0, 12); title = 'Weak spots'; }
+  else if (mode === 'mix') { items = shuffle(learnedItems()).slice(0, 10); title = 'Quick mix'; }
+  else if (mode === 'pictures') { items = shuffle(learnedItems().filter(i => i.pic && i.t === 'w')).slice(0, 10); kindFn = () => 'pic'; title = 'Picture quiz'; }
+  else if (mode === 'builder') { items = shuffle(learnedItems().filter(i => i.t !== 'w' && tokens(i.kz).length > 1)).slice(0, 8); kindFn = () => 'build'; title = 'Sentence builder'; }
+  if (!items.length) return;
+  L = newSession({ kind: 'practice', title, steps: shuffle(items).map(i => makeEx(i, kindFn(i))), items });
+  render();
+}
+
+function sheetBody(s) {
+  if (s.type === 'grammar') {
+    return `<span class="tag">Grammar</span><h1 class="q" style="font-size:26px">${esc(s.g.t)}</h1><div class="gbody gtxt" style="padding:0;font-size:17px">${s.g.h}</div>`;
+  }
+  if (s.type === 'intro') {
+    const i = s.item;
+    return `<span class="tag">New ${i.t === 'w' ? 'word' : i.t === 'p' ? 'phrase' : 'sentence'}</span>
+    ${i.pic ? `<div class="big ${i.t === 'w' ? '' : 'sm'}" aria-hidden="true">${i.pic}</div>` : ''}
+    <div class="kzline"><div class="kz ${i.kz.length > 18 ? 'sm' : ''}" lang="kk">${esc(i.kz)}</div>${spkBtn(i.kz)}</div>
+    <div class="en">${esc(i.en)}</div>`;
+  }
+  const i = s.item, k = s.kind;
+  let h = `<div class="q"><small>${esc(s.prompt)}</small></div>`;
+  if (k === 'pic') h += `<div class="big" aria-label="Picture">${i.pic}</div>`;
+  if (k === 'k2e') h += `<div class="kzline"><div class="kz ${i.kz.length > 18 ? 'sm' : ''}" lang="kk">${esc(i.kz)}</div>${spkBtn(i.kz)}</div>`;
+  if (k === 'e2k' || k === 'build' || k === 'type') h += `${i.pic ? `<div class="big sm" aria-hidden="true">${i.pic}</div>` : ''}<div class="en" style="color:var(--ink);font-size:24px">${esc(i.en)}</div>`;
+  if (k === 'pic' || k === 'k2e' || k === 'e2k') {
+    h += `<div class="choices">${s.opts.map((o, n) => {
+      let c = '';
+      if (L.res) c = o === s.answer ? 'right' : o === L.sel ? 'wrong' : '';
+      else if (o === L.sel) c = 'sel';
+      return `<button class="ch ${c}" data-a="choose" data-n="${n}" ${L.res ? 'disabled' : ''}><span class="n">${n + 1}</span><span ${k !== 'k2e' ? 'lang="kk"' : ''}>${esc(o)}</span></button>`;
+    }).join('')}</div>`;
+  }
+  if (k === 'build') {
+    h += `<div class="slots" aria-label="Your answer">${L.built.map((bi, p) => `<button class="tile" data-a="untile" data-p="${p}" ${L.res ? 'disabled' : ''} lang="kk">${esc(s.bank[bi])}</button>`).join('')}</div>
+    <div class="bank">${s.bank.map((t, bi) => `<button class="tile ${L.built.includes(bi) ? 'used' : ''}" data-a="tile" data-b="${bi}" ${L.res ? 'disabled' : ''} lang="kk">${esc(t)}</button>`).join('')}</div>`;
+  }
+  if (k === 'type') {
+    h += `<input class="inp" id="ans" type="text" lang="kk" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type in Kazakh" value="${esc(L.typed)}" ${L.res ? 'disabled' : ''}>
+    <div class="keys" aria-label="Kazakh letters">${['ә', 'ғ', 'қ', 'ң', 'ө', 'ұ', 'ү', 'һ', 'і'].map(c => `<button class="key" data-a="key" data-c="${c}" ${L.res ? 'disabled' : ''}>${c}</button>`).join('')}</div>`;
+  }
+  return h;
+}
+function canCheck(s) {
+  if (s.kind === 'build') return L.built.length > 0;
+  if (s.kind === 'type') return L.typed.trim().length > 0;
+  return L.sel !== null;
+}
+function sheetFoot(s) {
+  if (s.type !== 'ex') return `<button class="btn" data-a="next">Continue</button>`;
+  if (!L.res) return `<button class="btn" data-a="check" ${canCheck(s) ? '' : 'disabled'}>Check</button>`;
+  const r = L.res;
+  const msg = r.ok ? (r.almost ? 'Correct. Mind the special letters:' : '') : 'Correct answer:';
+  return `<div class="fb"><b>${r.ok ? 'Correct!' : 'Not quite'}</b>${msg || !r.ok ? `<span lang="kk">${msg} ${esc(s.answer)}</span>` : ''}<span class="note" style="color:var(--ink)">${esc(s.item.kz)} = ${esc(s.item.en)}</span></div>
+  <button class="btn ${r.ok ? 'good' : 'bad'}" data-a="next">Continue</button>`;
+}
+function doneView() {
+  const tot = L.correct + L.mistakes, acc = tot ? Math.round(L.correct / tot * 100) : 100;
+  const unit = L.kind === 'lesson' ? UNITS[L.ui] : null;
+  const unitJust = unit && unitDone(unit) && L.ci === CHUNKS[unit.id].length - 1;
+  const nextU = unitJust ? UNITS[L.ui + 1] : null;
+  return `<div class="done-v"><div class="big" aria-hidden="true">${acc >= 80 ? '🏆' : '💪'}</div>
+  <h1>${L.kind === 'lesson' ? 'Lesson complete' : 'Session complete'}</h1>
+  <div class="sum"><div class="stat"><b>+${L.xp + L.bonus}</b><span>XP</span></div><div class="stat"><b>${acc}%</b><span>Accuracy</span></div><div class="stat"><b>${streakNow()}</b><span>Day streak</span></div></div>
+  ${L.kind === 'lesson' ? `<p class="note">${L.items.length} item${L.items.length > 1 ? 's' : ''} added to your spaced review.${nextU ? ' Next unit unlocked: ' + esc(nextU.title) + '.' : ''}</p>` : '<p class="note">Reviewed items come back sooner or later depending on how you did.</p>'}
+  </div>`;
+}
+function renderSheet() {
+  const s = L.steps[L.i];
+  let inner;
+  if (L.finished) {
+    inner = `<div class="sh-body">${doneView()}</div><div class="sh-foot"><button class="btn" data-a="done">Continue</button></div>`;
+  } else {
+    const p = Math.round(L.prog / L.progTotal * 100);
+    inner = `<div class="sh-top"><button class="x" data-a="quit" aria-label="Quit">${IC.x}</button><div class="bar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></div></div>
+    <div class="sh-body">${L.quit ? `<div class="card" style="display:grid;gap:12px"><b style="font-size:20px">Quit this session?</b><p class="note">Progress in this ${L.kind} will be lost. XP you already earned stays.</p><button class="btn" data-a="quitNo">Keep going</button><button class="btn ghost" data-a="quitYes">Quit</button></div>` : sheetBody(s)}</div>
+    ${L.quit ? '' : `<div class="sh-foot ${L.res ? (L.res.ok ? 'ok' : 'no') : ''}">${sheetFoot(s)}</div>`}`;
+  }
+  $root.innerHTML = `<div class="sheet"><div class="sheet-in">${inner}</div></div>`;
+  const a = document.getElementById('ans');
+  if (a && !L.res) a.focus();
+}
+
+function checkNow() {
+  const s = L.steps[L.i];
+  if (!s || s.type !== 'ex' || L.res || !canCheck(s)) return;
+  const given = s.kind === 'build' ? L.built.map(b => s.bank[b]).join(' ') : s.kind === 'type' ? L.typed : L.sel;
+  const r = checkAnswer(s, given);
+  L.res = r;
+  if (!s.retry) {
+    if (r.ok) { L.correct++; L.xp += 10; addXp(10); } else { L.mistakes++; L.itemMistake[s.item.id] = true; }
+    if (L.kind === 'practice') grade(s.item.id, r.ok);
+  }
+  if (!r.ok && (s.retries || 0) < 2) {
+    const n = makeEx(s.item, recognitionKind(s.item));
+    n.retry = true; n.retries = (s.retries || 0) + 1;
+    L.steps.push(n);
+  }
+  save();
+  renderSheet();
+}
+function nextStep() {
+  const s = L.steps[L.i];
+  if (!s.retry) L.prog++;
+  L.i++; L.res = null; L.sel = null; L.built = []; L.typed = '';
+  if (L.i >= L.steps.length) { finishSession(); return; }
+  renderSheet();
+}
+function finishSession() {
+  if (L.kind === 'lesson') {
+    const u = UNITS[L.ui];
+    L.items.forEach(i => introduce(i.id, !!L.itemMistake[i.id]));
+    const first = (S.done[u.id] || 0) <= L.ci;
+    S.done[u.id] = Math.max(S.done[u.id] || 0, L.ci + 1);
+    L.bonus = first ? 20 : 10;
+  } else L.bonus = L.correct + L.mistakes >= 5 ? 10 : 5;
+  addXp(L.bonus);
+  L.finished = true;
+  save();
+  renderSheet();
+}
+
+/* ================= Events ================= */
+$root.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]');
+  if (!b || b.disabled) return;
+  const a = b.dataset.a, d = b.dataset;
+  if (L) {
+    const s = L.steps[L.i];
+    if (a === 'quit') { L.quit = true; renderSheet(); }
+    else if (a === 'quitNo') { L.quit = false; renderSheet(); }
+    else if (a === 'quitYes') { L = null; render(); }
+    else if (a === 'next') nextStep();
+    else if (a === 'check') checkNow();
+    else if (a === 'done') { L = null; render(); window.scrollTo(0, 0); if (tab === 'learn') goTab('learn'); }
+    else if (a === 'choose') { if (!L.res) { L.sel = s.opts[+d.n]; renderSheet(); } }
+    else if (a === 'tile') { if (!L.res && !L.built.includes(+d.b)) { L.built.push(+d.b); renderSheet(); } }
+    else if (a === 'untile') { if (!L.res) { L.built.splice(+d.p, 1); renderSheet(); } }
+    else if (a === 'key') {
+      const inp = document.getElementById('ans'); if (!inp) return;
+      const p = inp.selectionStart ?? inp.value.length;
+      inp.value = inp.value.slice(0, p) + d.c + inp.value.slice(inp.selectionEnd ?? p);
+      L.typed = inp.value; inp.focus(); inp.setSelectionRange(p + 1, p + 1);
+      const cb = document.querySelector('[data-a="check"]'); if (cb) cb.disabled = !L.typed.trim();
+    }
+    else if (a === 'speak') speak(d.t);
+    return;
+  }
+  if (a === 'tab') goTab(d.k);
+  else if (a === 'lesson') startLesson(+d.u, +d.c);
+  else if (a === 'gram') { openGrammar = d.id; goTab('grammar', 'g-' + d.id); }
+  else if (a === 'practice') startPractice(d.m);
+  else if (a === 'export') exportProgress();
+  else if (a === 'import') document.getElementById('importFile')?.click();
+  else if (a === 'unlock') { S.unlockAll = !S.unlockAll; save(); render(); }
+  else if (a === 'reset') {
+    if (!resetArm) { resetArm = true; render(); setTimeout(() => { if (resetArm) { resetArm = false; if (!L) render(); } }, 4000); }
+    else { S = fresh(); resetArm = false; save(); toast('Progress erased'); }
+  }
+});
+$root.addEventListener('input', e => {
+  if (L && e.target.id === 'ans') {
+    L.typed = e.target.value;
+    const cb = document.querySelector('[data-a="check"]'); if (cb) cb.disabled = !L.typed.trim();
+  }
+});
+$root.addEventListener('change', e => {
+  if (e.target.id === 'importFile') {
+    const file = e.target.files && e.target.files[0];
+    importProgressFile(file);
+    e.target.value = '';
+  }
+});
+document.addEventListener('keydown', e => {
+  if (!L || L.quit || L.finished) { if (L && L.finished && e.key === 'Enter') document.querySelector('[data-a="done"]')?.click(); return; }
+  const s = L.steps[L.i];
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    const btn = document.querySelector('.sh-foot .btn');
+    if (btn && !btn.disabled) btn.click();
+  } else if (s && s.type === 'ex' && s.opts && !L.res && /^[1-4]$/.test(e.key) && s.opts[+e.key - 1] !== undefined) {
+    L.sel = s.opts[+e.key - 1]; renderSheet();
+  }
+});
+
+/* ================= Boot ================= */
+loadLocal();
+refreshVoices();
+try { if (window.speechSynthesis) speechSynthesis.onvoiceschanged = () => { refreshVoices(); if (!L) render(); }; } catch (e) { /* none */ }
+(function route() {
+  const h = (location.hash || '').slice(1);
+  if (TABS.some(t => t[0] === h)) tab = h;
+})();
+window.addEventListener('hashchange', () => {
+  const h = location.hash.slice(1);
+  if (!L && TABS.some(t => t[0] === h) && h !== tab) goTab(h);
+});
+goTab(tab);
+initCloud();
+
+</script>
+
+</body></html>
